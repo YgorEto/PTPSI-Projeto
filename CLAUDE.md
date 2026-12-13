@@ -2,6 +2,11 @@
 
 Lê isto no início de cada conversa. Quando uma etapa ou ecrã for validado, atualiza as tabelas abaixo e faz commit deste ficheiro junto.
 
+## Onde parámos (atualizar no fim de cada sessão)
+- **2026-12-13:** etapa 2 acabada e enviada para o GitHub (commit 056bf8e). Estão feitos os 19 ecrãs do Figma (condutor e administrador) e as 2 páginas `nova-passe.php` (fora do Figma), todos só com dados de exemplo, sem BD.
+- Mudanças feitas a pedido nesta fase: recuperar palavra-passe a sério (decisão C, ver "Decisões"); no Gerir vagas a vaga nova fica com o número mais baixo que não existe e o total de vagas aparece em destaque; no painel há o cartão "Total de vagas"; o "Sair" do admin vai para `/sair.php?de=admin`; a pasta `amostra/` foi apagada.
+- **Próximo: etapa 3 (base de dados).** Começar por ligar o MySQL do XAMPP, criar a BD com os ficheiros da E3, depois `docs/E4/alteracoes-bd.sql` e `config.php` (ver a tabela das etapas).
+
 ## O projeto
 - Cadeira PTPSI (IPSantarém). Equipa: Ygor Eto e Lucas Santos.
 - App web de estacionamento (parques de empresa e sem empresa): lotação, QR code/senha de entrada, cancela simulada, vagas dadas por ordem.
@@ -10,10 +15,16 @@ Lê isto no início de cada conversa. Quando uma etapa ou ecrã for validado, at
 - Entregas feitas: E1 `docs/E1/` (âmbito, requisitos), E2 `docs/E2/` (Figma, mapas de navegação), E3 `docs/E3/` (BD: 7 tabelas).
 - Figma: `docs/E2/RapidSpotFigma.pdf` (30 ecrãs: condutor 390px, administrador 1440px). Guia: `docs/E2/FormataçãoRapidSpot.pdf`. Navegação: `docs/E2/MapaNavegacao*.drawio`.
 
-## Como correr
-- XAMPP (PHP 8.2 + MariaDB). Pôr o DocumentRoot do Apache (`C:\xampp\apache\conf\httpd.conf`, linhas `DocumentRoot` e `<Directory>`) a apontar para a pasta `docs/E4` do repositório. Os caminhos do site são absolutos (`/css/estilo.css`, `/condutor/login.php`).
-- Abrir http://localhost/condutor/login.php
-- Para a BD (etapa 3): copiar `docs/E4/config.example.php` para `docs/E4/config.php` (não vai para o GitHub).
+## Como correr (em qualquer PC)
+1. **Instalar o XAMPP** com **PHP 8** (feito com o 8.2; o PHP 7 ou mais antigo pode não funcionar).
+2. **Ter o projeto:** `git clone https://github.com/YgorEto/PTPSI-Projeto.git` (ou `git pull` se já existir a pasta).
+3. **Apontar o Apache para `docs/E4`** (obrigatório): em `C:\xampp\apache\conf\httpd.conf`, mudar as linhas `DocumentRoot "..."` e `<Directory "...">` para o caminho da pasta `docs/E4` do repositório, com barras `/` (ex.: `C:/Users/Nome/PTPSI-Projeto/docs/E4`). Os caminhos do site são absolutos (`/css/estilo.css`, `/admin/login.php`), por isso **não funciona** se o projeto ficar só dentro do `htdocs`.
+4. **(Recomendado) Só neste PC:** no mesmo ficheiro trocar `Listen 80` por `Listen 127.0.0.1:80`, para ninguém da mesma rede abrir o servidor.
+5. **Arrancar o Apache** no XAMPP Control Panel (Stop + Start se já estava ligado, para ler as mudanças).
+6. **Abrir:** http://localhost/condutor/login.php (condutor) e http://localhost/admin/login.php (administrador).
+- Até à etapa 2 só é preciso o Apache. O MySQL só é preciso a partir da etapa 3: ligar o MySQL no XAMPP, importar a BD e copiar `docs/E4/config.example.php` para `docs/E4/config.php` (não vai para o GitHub, cada PC tem o seu).
+- Problemas comuns: o Apache não arranca → outro programa está a usar a porta 80 (Skype, IIS…); a página aparece sem estilos → o DocumentRoot não está em `docs/E4`; o navegador mostra CSS antigo → Ctrl+F5.
+- Ficheiros que **não** vão para o GitHub e não são precisos para correr: `CLAUDE.local.md`, `.superpowers/`, `docs/superpowers/`, `config.php`.
 
 ## Regras de trabalho
 - Seguir uma lógica de desenvolvimento (não o Gantt): o que outras partes precisam vem primeiro.
