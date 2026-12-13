@@ -76,8 +76,8 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 | 8 | `condutor/vaga.php` (`?estado=confirmada`) | 11, 12, 14 | ✅ |
 | 9 | `condutor/vaga-ocupada.php` (+ `includes/grelha-vagas.php`) | 13 | ✅ |
 | 10 | `condutor/escolher-vaga.php` | 15 | ✅ |
-| 11 | `condutor/saida.php` | 16 | ⏳ próximo |
-| 12 | `condutor/saida-concluida.php` | 20 | ⏳ |
+| 11 | `condutor/saida.php` | 16 | ✅ |
+| 12 | `condutor/saida-concluida.php` | 20 | ⏳ próximo |
 | 13 | `admin/login.php` | 17 | ⏳ |
 | 14 | `admin/recuperar.php` | 18, 19 | ⏳ |
 | 15 | `admin/painel.php` | 21 | ⏳ |
