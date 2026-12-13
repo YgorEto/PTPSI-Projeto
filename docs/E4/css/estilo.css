@@ -331,6 +331,48 @@ body {
     color: var(--azul);
 }
 
+/* nome do parque com o pin */
+.local {
+    font-weight: 700;
+    color: var(--azul);
+    margin-bottom: 18px;
+}
+.local i { margin-right: 8px; }
+
+/* QR e senha (entrada e saída) */
+.cartao-qr {
+    text-align: center;
+    padding: 26px 22px 20px;
+    margin-bottom: 18px;
+}
+.qr-demo {
+    font-size: 150px;
+    line-height: 1;
+    color: var(--azul);
+    display: block;
+    margin-bottom: 14px;
+}
+.cartao-qr hr {
+    border-color: var(--borda);
+    opacity: 1;
+    margin: 10px 0 14px;
+}
+.senha {
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--azul);
+    margin-bottom: 0;
+}
+.validade {
+    text-align: center;
+    padding: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--azul);
+    margin-bottom: 20px;
+}
+.validade i { margin-right: 8px; }
+
 .barra-condutor {
     background-color: var(--azul);
     padding: 18px 22px;
