@@ -626,6 +626,68 @@ body {
 }
 .tabela-admin tbody tr.selecionada td { background-color: #EAF0FD; }
 
+/* login e recuperar do admin: lado azul + cartão */
+.entrada-admin {
+    display: grid;
+    grid-template-columns: 506px 1fr;
+    min-height: 100vh;
+    max-width: 1440px;
+    margin: 0 auto;
+}
+.painel-marca {
+    background-color: var(--azul);
+    color: var(--branco);
+    padding: 48px 50px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.p-contorno {
+    width: 80px;
+    height: 80px;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 16px;
+    color: var(--amarelo);
+    font-size: 40px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    margin-bottom: 40px;
+}
+.frase-marca {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin-bottom: 22px;
+}
+.texto-marca {
+    color: #C9D2E3;
+    font-size: 17px;
+}
+.pontos-marca { font-size: 15px; }
+.pontos-marca span { color: var(--amarelo); margin: 0 10px; }
+
+.lado-entrada {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+.cartao-entrada {
+    width: 100%;
+    max-width: 432px;
+    padding: 32px;
+}
+.sobretitulo {
+    font-size: 14px;
+    color: var(--texto-cinza);
+    margin-bottom: 8px;
+}
+/* no admin os campos são mais baixos */
+.cartao-admin .campo .form-control { height: 46px; font-size: 15px; }
+.cartao-admin .rotulo { font-size: 15px; }
+
 .rodape-admin {
     padding: 24px 48px;
     display: flex;

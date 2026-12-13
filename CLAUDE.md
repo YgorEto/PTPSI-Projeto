@@ -78,8 +78,8 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 | 10 | `condutor/escolher-vaga.php` | 15 | ✅ |
 | 11 | `condutor/saida.php` | 16 | ✅ |
 | 12 | `condutor/saida-concluida.php` (+ `/sair.php` para terminar a sessão) | 20 | ✅ |
-| 13 | `admin/login.php` | 17 | ⏳ próximo |
-| 14 | `admin/recuperar.php` | 18, 19 | ⏳ |
+| 13 | `admin/login.php` (+ `includes/painel-marca-admin.php`) | 17 | ✅ |
+| 14 | `admin/recuperar.php` | 18, 19 | ⏳ próximo |
 | 15 | `admin/painel.php` | 21 | ⏳ |
 | 16 | `admin/vagas.php` | 22, 27, 29, 30 | ⏳ |
 | 17 | `admin/movimentos.php` | 24 | ⏳ |
