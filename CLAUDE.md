@@ -40,9 +40,9 @@ Estados: ✅ feita · 🔄 em curso · ⏳ por fazer
 | # | Etapa | Estado |
 |---|---|---|
 | 0 | Estrutura base: includes (cabeçalho, rodapé, sessão, ligação), config.example.php, index.php de teste | ✅ |
-| 1 | Peças comuns: `css/estilo.css`, `includes/componentes.php`, barras, rodapé do admin, `js/rapidspot.js`, amostras em `/amostra/` | ✅ |
-| 2 | Ecrãs do Figma (só front end, dados de exemplo) — ver "Ecrãs" abaixo | 🔄 |
-| 3 | Base de dados: criar BD com a E3 + `docs/E4/alteracoes-bd.sql` (id_empresa NULL, parque sem empresa, tabela `recuperacao`, palavras-passe de teste reais com `password_hash`); `config.php` (BD, Brevo, endereço do site) | ⏳ |
+| 1 | Peças comuns: `css/estilo.css`, `includes/componentes.php`, barras, rodapé do admin, `js/rapidspot.js` (as amostras em `/amostra/` foram apagadas no fim da etapa 2) | ✅ |
+| 2 | Ecrãs do Figma (só front end, dados de exemplo) — ver "Ecrãs" abaixo | ✅ |
+| 3 | Base de dados: criar BD com a E3 + `docs/E4/alteracoes-bd.sql` (id_empresa NULL, parque sem empresa, tabela `recuperacao`, palavras-passe de teste reais com `password_hash`); `config.php` (BD, Brevo, endereço do site) | ⏳ próximo |
 | 4 | Ligar conta do condutor à BD: criar conta, login, sair, recuperar palavra-passe (email pelo Brevo + `nova-passe.php`) | ⏳ |
 | 5 | Ligar início + perfil: parques reais, lotação real, "Cheio", regra do código da empresa | ⏳ |
 | 6 | Pedir entrada: senha + QR verdadeiros, contador, expiração | ⏳ |
@@ -78,14 +78,14 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 | 9 | `condutor/vaga-ocupada.php` (+ `includes/grelha-vagas.php`) | 13 | ✅ |
 | 10 | `condutor/escolher-vaga.php` | 15 | ✅ |
 | 11 | `condutor/saida.php` | 16 | ✅ |
-| 12 | `condutor/saida-concluida.php` (+ `/sair.php` para terminar a sessão) | 20 | ✅ |
+| 12 | `condutor/saida-concluida.php` (+ `/sair.php` para terminar a sessão; o "Sair" do admin usa `/sair.php?de=admin`) | 20 | ✅ |
 | 13 | `admin/login.php` (+ `includes/painel-marca-admin.php`) | 17 | ✅ |
 | 14 | `admin/recuperar.php` | 18, 19 | ✅ |
 | 15 | `admin/painel.php` | 21 | ✅ |
 | 16 | `admin/vagas.php` | 22, 27, 29, 30 | ✅ |
 | 17 | `admin/movimentos.php` | 24 | ✅ |
 | 18 | `admin/codigo.php` | 25, 23 | ✅ |
-| 19 | `admin/perfil.php` | 26, 28 | ⏳ próximo |
+| 19 | `admin/perfil.php` | 26, 28 | ✅ |
 | 20 | `condutor/nova-passe.php` (fora do Figma) | — | ✅ |
 | 21 | `admin/nova-passe.php` (fora do Figma) | — | ✅ |
 
@@ -105,7 +105,7 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 - **16 Gerir vagas:** tabela com rádio por linha (A03 selecionada), "8 vagas · 4 livres · 4 ocupadas"; cartão da vaga + link "Estado da vaga"; cartão "Organizar vagas" ("Acrescentar vaga", "Tirar vaga", "Só é possível retirar vagas que estejam livres."), **sem Subir/Descer**; total em destaque por baixo do título; a vaga nova fica com o número mais baixo que não existe; "Guardar alterações". Avisos: erro "Vaga ocupada", info "Estado da vaga", sucesso "Vagas guardadas" (sem a frase da ordem).
 - **17 Entradas e saídas:** "Movimentos de hoje"; filtros (data, "Todos os tipos"); tabela Data / Hora / Tipo (seta entrada/saída) / Vaga; "A mostrar 1–8 de 8 movimentos" / "Página 1 de 1".
 - **18 Código da empresa:** "Código atual" BOAVISTA26; "Código novo" com `pattern="[A-Z0-9]{6,16}"` e ajuda "Utilize entre 6 e 16 letras maiúsculas ou algarismos, sem espaços."; "Guardar"; cartão "Um código, a sua empresa". POST → aviso "Código guardado".
-- **19 Editar perfil admin:** "Dados pessoais" (Nome, Email, Palavra-passe + ajuda 8 caracteres, "Guardar"); cartão com avatar MC, "Administradora", parque e morada. POST → aviso "Perfil guardado". No fim: perguntar se apaga `docs/E4/amostra/`.
+- **19 Editar perfil admin:** "Dados pessoais" (Nome, Email, Palavra-passe + ajuda 8 caracteres, "Guardar"); cartão com avatar MC, "Administradora", parque e morada. POST → aviso "Perfil guardado".
 - **20 Nova palavra-passe do condutor:** layout do condutor antes do login (como o recuperar); "Nova palavra-passe" / texto curto; campos "Nova palavra-passe" e "Confirmar palavra-passe" (olho, ajuda 8 caracteres); "Guardar"; erro se não forem iguais; POST certo → aviso de sucesso com "Iniciar sessão" → `login.php`; `?estado=invalido` → mensagem "link inválido ou expirado" + "Pedir novo link" → `recuperar.php`. O aviso "Link enviado" do recuperar tem o botão "Abrir o link (demonstração)" para esta página, até haver email.
 - **21 Nova palavra-passe do admin:** o mesmo, com o ecrã dividido do login do admin.
 

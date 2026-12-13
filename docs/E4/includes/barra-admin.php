@@ -14,7 +14,7 @@ $menu = [
         <?php foreach ($menu as $chave => [$nome, $link]): ?>
             <a href="<?= $link ?>" class="<?= ($pagina ?? '') === $chave ? 'ativo' : '' ?>"><?= $nome ?></a>
         <?php endforeach; ?>
-        <a href="/sair.php">Sair</a>
+        <a href="/sair.php?de=admin">Sair</a>
     </nav>
 </header>
 <div class="subbarra-admin">
