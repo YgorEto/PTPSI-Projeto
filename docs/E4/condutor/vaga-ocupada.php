@@ -1,0 +1,39 @@
+<?php
+// Quando a vaga dada já está ocupada, o condutor escolhe outra livre (dados de teste)
+$titulo = 'rapidSpot · Vaga já ocupada';
+$pagina = 'vaga';
+
+$vaga_atribuida = 12;
+$vaga_escolhida = 14;
+$ocupadas = [1, 3, 5, 7, 9, 11, 16, 20];
+$vagas = [];
+for ($i = 1; $i <= 20; $i++) {
+    $vagas[$i] = in_array($i, $ocupadas) ? 'ocupada' : 'livre';
+}
+
+include __DIR__ . '/../includes/cabecalho.php';
+?>
+<div class="ecra-condutor">
+
+    <?php include __DIR__ . '/../includes/barra-condutor.php'; ?>
+
+    <main class="conteudo-condutor">
+
+        <h1 class="titulo">Vaga já ocupada</h1>
+        <p class="subtitulo">Essa vaga já está ocupada</p>
+
+        <form method="post" action="vaga.php">
+            <?php include __DIR__ . '/../includes/grelha-vagas.php'; ?>
+
+            <p class="linha-check"><i class="bi bi-check-circle" aria-hidden="true"></i> Escolhe uma vaga disponível</p>
+
+            <button type="submit" class="btn btn-rapidspot w-100">Escolher outra</button>
+        </form>
+
+        <p class="text-center mt-4">
+            <a class="link-azul" href="vaga.php">Voltar</a>
+        </p>
+
+    </main>
+</div>
+<?php include __DIR__ . '/../includes/rodape.php'; ?>

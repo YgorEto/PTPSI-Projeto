@@ -377,6 +377,73 @@ body {
 }
 .vaga-confirmada i { margin-right: 6px; }
 
+/* grelha para escolher vaga */
+.legenda-vagas {
+    display: flex;
+    gap: 24px;
+    color: var(--texto-cinza);
+    margin-bottom: 14px;
+}
+.legenda-vagas .quadrado {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--azul);
+    border-radius: 3px;
+    vertical-align: -1px;
+    margin-right: 4px;
+}
+.legenda-vagas .quadrado.ocupado {
+    background-color: #D6DCE8;
+    border-color: #D6DCE8;
+}
+.grelha-vagas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+/* o rádio fica escondido, clica-se no quadrado */
+.grelha-vagas input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.grelha-vagas label {
+    height: 48px;
+    border-radius: 8px;
+    border: 1px solid var(--borda);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.grelha-vagas label i { display: none; font-size: 15px; }
+.grelha-vagas .vaga-livre { background-color: var(--branco); color: var(--azul); }
+.grelha-vagas .vaga-ocupada {
+    background-color: var(--fundo);
+    color: var(--texto-cinza);
+    font-weight: 400;
+    cursor: not-allowed;
+}
+.grelha-vagas .vaga-atribuida { border: 2px solid var(--azul); }
+.grelha-vagas input:checked + label {
+    background-color: var(--amarelo);
+    border: 2px solid var(--azul);
+    color: var(--azul);
+}
+.grelha-vagas input:checked + label i { display: inline; }
+.grelha-vagas input:focus-visible + label { outline: 3px solid var(--azul-link); }
+
+.linha-check {
+    font-weight: 700;
+    color: var(--azul);
+    margin-bottom: 18px;
+}
+.linha-check i { margin-right: 8px; }
+
 /* QR e senha (entrada e saída) */
 .cartao-qr {
     text-align: center;
