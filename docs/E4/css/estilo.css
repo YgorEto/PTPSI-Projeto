@@ -444,6 +444,22 @@ body {
 }
 .linha-check i { margin-right: 8px; }
 
+/* até à próxima */
+.ilustracao-saida {
+    width: 184px;
+    height: 164px;
+    margin: 40px auto 34px;
+    border-radius: 24px;
+    background-color: var(--branco);
+    color: var(--azul);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+.ilustracao-saida .bi-car-front { font-size: 64px; }
+.ilustracao-saida .bi-arrow-up-right { font-size: 28px; }
+
 /* QR e senha (entrada e saída) */
 .cartao-qr {
     text-align: center;
