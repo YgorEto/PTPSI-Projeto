@@ -79,8 +79,8 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 | 11 | `condutor/saida.php` | 16 | ✅ |
 | 12 | `condutor/saida-concluida.php` (+ `/sair.php` para terminar a sessão) | 20 | ✅ |
 | 13 | `admin/login.php` (+ `includes/painel-marca-admin.php`) | 17 | ✅ |
-| 14 | `admin/recuperar.php` | 18, 19 | ⏳ próximo |
-| 15 | `admin/painel.php` | 21 | ⏳ |
+| 14 | `admin/recuperar.php` | 18, 19 | ✅ |
+| 15 | `admin/painel.php` | 21 | ⏳ próximo |
 | 16 | `admin/vagas.php` | 22, 27, 29, 30 | ⏳ |
 | 17 | `admin/movimentos.php` | 24 | ⏳ |
 | 18 | `admin/codigo.php` | 25, 23 | ⏳ |
