@@ -349,6 +349,34 @@ body {
 }
 .local i { margin-right: 8px; }
 
+/* minha vaga */
+.numero-vaga {
+    height: 108px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--azul);
+    margin-bottom: 16px;
+}
+.numero-vaga .linha-vaga { height: 70px; }
+.vaga-texto {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--azul);
+    margin-bottom: 0;
+}
+.vaga-confirmada {
+    text-align: center;
+    font-weight: 700;
+    color: var(--azul);
+    margin: 10px 0 0;
+}
+.vaga-confirmada i { margin-right: 6px; }
+
 /* QR e senha (entrada e saída) */
 .cartao-qr {
     text-align: center;

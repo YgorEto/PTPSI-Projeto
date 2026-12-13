@@ -73,8 +73,8 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 | 5 | `condutor/perfil.php` | 6 | ✅ |
 | 6 | `condutor/entrada.php` (+ `includes/cartao-qr.php`) | 9 | ✅ |
 | 7 | `condutor/entrada-expirada.php` | 10 | ✅ |
-| 8 | `condutor/vaga.php` | 11, 12, 14 | ⏳ próximo |
-| 9 | `condutor/vaga-ocupada.php` | 13 | ⏳ |
+| 8 | `condutor/vaga.php` (`?estado=confirmada`) | 11, 12, 14 | ✅ |
+| 9 | `condutor/vaga-ocupada.php` | 13 | ⏳ próximo |
 | 10 | `condutor/escolher-vaga.php` | 15 | ⏳ |
 | 11 | `condutor/saida.php` | 16 | ⏳ |
 | 12 | `condutor/saida-concluida.php` | 20 | ⏳ |
