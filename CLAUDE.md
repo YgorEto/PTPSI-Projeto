@@ -83,8 +83,8 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 | 14 | `admin/recuperar.php` | 18, 19 | ✅ |
 | 15 | `admin/painel.php` | 21 | ✅ |
 | 16 | `admin/vagas.php` | 22, 27, 29, 30 | ✅ |
-| 17 | `admin/movimentos.php` | 24 | ⏳ próximo |
-| 18 | `admin/codigo.php` | 25, 23 | ⏳ |
+| 17 | `admin/movimentos.php` | 24 | ✅ |
+| 18 | `admin/codigo.php` | 25, 23 | ⏳ próximo |
 | 19 | `admin/perfil.php` | 26, 28 | ⏳ |
 | 20 | `condutor/nova-passe.php` (fora do Figma) | — | ✅ |
 | 21 | `admin/nova-passe.php` (fora do Figma) | — | ✅ |
@@ -101,8 +101,8 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 - **12 Até à próxima:** caixa com carro e seta; "Até à próxima"; texto; cartão parque / "Estacionamento" "Concluído"; "Voltar ao início".
 - **13 Login admin:** ecrã dividido: painel azul à esquerda (logo, P grande, "O seu parque. Tudo sob controlo.", texto, "Gestão simples · Mais controlo", "Área exclusiva de administração") em `includes/painel-marca-admin.php`; cartão à direita ("ADMINISTRAÇÃO DO ESTACIONAMENTO", "Início de sessão", Email, Palavra-passe, "Esqueci-me da palavra-passe", "Entrar" → `painel.php`, nota); "rapidSpot · Estacionar com simplicidade.".
 - **14 Recuperar admin:** mesmo layout; "← Voltar ao início de sessão"; Email; "Enviar link"; nota. POST → aviso "Link enviado" com o email e botão "Voltar ao início de sessão".
-- **15 Painel:** título + "Gerir vagas" → `vagas.php`; 3 cartões (livres, ocupadas, ocupação); tabela A01–A08 com coluna "Condutor".
-- **16 Gerir vagas:** tabela com rádio por linha (A03 selecionada), "8 vagas · 4 livres · 4 ocupadas"; cartão da vaga + link "Estado da vaga"; cartão "Organizar vagas" ("Acrescentar vaga", "Tirar vaga", "Só é possível retirar vagas que estejam livres."), **sem Subir/Descer**; "Guardar alterações". Avisos: erro "Vaga ocupada", info "Estado da vaga", sucesso "Vagas guardadas" (sem a frase da ordem).
+- **15 Painel:** título + "Gerir vagas" → `vagas.php`; 4 cartões (total de vagas, livres, ocupadas, ocupação); tabela A01–A08 com coluna "Condutor".
+- **16 Gerir vagas:** tabela com rádio por linha (A03 selecionada), "8 vagas · 4 livres · 4 ocupadas"; cartão da vaga + link "Estado da vaga"; cartão "Organizar vagas" ("Acrescentar vaga", "Tirar vaga", "Só é possível retirar vagas que estejam livres."), **sem Subir/Descer**; total em destaque por baixo do título; a vaga nova fica com o número mais baixo que não existe; "Guardar alterações". Avisos: erro "Vaga ocupada", info "Estado da vaga", sucesso "Vagas guardadas" (sem a frase da ordem).
 - **17 Entradas e saídas:** "Movimentos de hoje"; filtros (data, "Todos os tipos"); tabela Data / Hora / Tipo (seta entrada/saída) / Vaga; "A mostrar 1–8 de 8 movimentos" / "Página 1 de 1".
 - **18 Código da empresa:** "Código atual" BOAVISTA26; "Código novo" com `pattern="[A-Z0-9]{6,16}"` e ajuda "Utilize entre 6 e 16 letras maiúsculas ou algarismos, sem espaços."; "Guardar"; cartão "Um código, a sua empresa". POST → aviso "Código guardado".
 - **19 Editar perfil admin:** "Dados pessoais" (Nome, Email, Palavra-passe + ajuda 8 caracteres, "Guardar"); cartão com avatar MC, "Administradora", parque e morada. POST → aviso "Perfil guardado". No fim: perguntar se apaga `docs/E4/amostra/`.

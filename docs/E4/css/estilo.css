@@ -695,3 +695,24 @@ body {
     font-size: 14px;
     color: var(--texto-cinza);
 }
+
+/* filtros das entradas e saídas */
+.filtros-movimentos { display: flex; gap: 12px; }
+.filtros-movimentos .form-control,
+.filtros-movimentos .form-select {
+    height: 46px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    font-weight: 700;
+    color: var(--azul);
+    font-size: 15px;
+    width: auto;
+}
+
+/* total de vagas no topo do gerir vagas */
+.total-vagas {
+    color: var(--azul);
+    font-weight: 700;
+    font-size: 17px;
+    margin-bottom: 0;
+}
