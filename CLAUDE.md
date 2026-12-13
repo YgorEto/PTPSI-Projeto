@@ -86,8 +86,8 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 | 17 | `admin/movimentos.php` | 24 | ⏳ |
 | 18 | `admin/codigo.php` | 25, 23 | ⏳ |
 | 19 | `admin/perfil.php` | 26, 28 | ⏳ |
-| 20 | `condutor/nova-passe.php` (fora do Figma) | — | ⏳ |
-| 21 | `admin/nova-passe.php` (fora do Figma) | — | ⏳ |
+| 20 | `condutor/nova-passe.php` (fora do Figma) | — | ✅ |
+| 21 | `admin/nova-passe.php` (fora do Figma) | — | ✅ |
 
 ### Detalhes dos ecrãs por fazer
 - **4 Início:** barra (`$pagina='inicio'`); "Olá, Ana" / "Vamos encontrar o teu lugar?"; lista Estacionamento; cartão de lotação (carro + P azul, "Disponibilidade atual", "12 vagas livres · 8 ocupadas", barra 60%); "→ Entrar no estacionamento" → `entrada.php`; nota "A seguir, terás um QR e uma senha para apresentar na entrada." `?estado=cheio`: "0 vagas livres · 20 ocupadas", barra vazia, "Cheio" em vez do botão e da nota. `?estado=codigo`: aviso aberto "Pedir código da empresa" ("Introduz o código fornecido pela tua empresa para continuar.", campo, "Continuar", "Cancelar"); se o ícone destoar, acrescentar `$com_icone = true` no fim de `aviso()`.
@@ -105,9 +105,9 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 - **16 Gerir vagas:** tabela com rádio por linha (A03 selecionada), "8 vagas · 4 livres · 4 ocupadas"; cartão da vaga + link "Estado da vaga"; cartão "Organizar vagas" ("Acrescentar vaga", "Tirar vaga", "Só é possível retirar vagas que estejam livres."), **sem Subir/Descer**; "Guardar alterações". Avisos: erro "Vaga ocupada", info "Estado da vaga", sucesso "Vagas guardadas" (sem a frase da ordem).
 - **17 Entradas e saídas:** "Movimentos de hoje"; filtros (data, "Todos os tipos"); tabela Data / Hora / Tipo (seta entrada/saída) / Vaga; "A mostrar 1–8 de 8 movimentos" / "Página 1 de 1".
 - **18 Código da empresa:** "Código atual" BOAVISTA26; "Código novo" com `pattern="[A-Z0-9]{6,16}"` e ajuda "Utilize entre 6 e 16 letras maiúsculas ou algarismos, sem espaços."; "Guardar"; cartão "Um código, a sua empresa". POST → aviso "Código guardado".
-- **19 Editar perfil admin:** "Dados pessoais" (Nome, Email, Palavra-passe + ajuda 8 caracteres, "Guardar"); cartão com avatar MC, "Administradora", parque e morada. POST → aviso "Perfil guardado".
-- **20 Nova palavra-passe do condutor:** layout do condutor antes do login (como o recuperar); "Nova palavra-passe" / texto curto; campos "Nova palavra-passe" e "Confirmar palavra-passe" (olho, ajuda 8 caracteres); "Guardar"; erro se não forem iguais; POST certo → aviso de sucesso com "Iniciar sessão" → `login.php`; `?estado=invalido` → mensagem "link inválido ou expirado" + "Pedir novo link" → `recuperar.php`. O aviso "Link enviado" do recuperar ganha caminho para esta página (só na demonstração, até haver email).
-- **21 Nova palavra-passe do admin:** o mesmo, com o ecrã dividido do login do admin. No fim: perguntar se apaga `docs/E4/amostra/`.
+- **19 Editar perfil admin:** "Dados pessoais" (Nome, Email, Palavra-passe + ajuda 8 caracteres, "Guardar"); cartão com avatar MC, "Administradora", parque e morada. POST → aviso "Perfil guardado". No fim: perguntar se apaga `docs/E4/amostra/`.
+- **20 Nova palavra-passe do condutor:** layout do condutor antes do login (como o recuperar); "Nova palavra-passe" / texto curto; campos "Nova palavra-passe" e "Confirmar palavra-passe" (olho, ajuda 8 caracteres); "Guardar"; erro se não forem iguais; POST certo → aviso de sucesso com "Iniciar sessão" → `login.php`; `?estado=invalido` → mensagem "link inválido ou expirado" + "Pedir novo link" → `recuperar.php`. O aviso "Link enviado" do recuperar tem o botão "Abrir o link (demonstração)" para esta página, até haver email.
+- **21 Nova palavra-passe do admin:** o mesmo, com o ecrã dividido do login do admin.
 
 ## Pendentes
 - README da E3: nomes dos ficheiros não batem com os reais e falta a versão do MySQL.

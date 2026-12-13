@@ -1,6 +1,6 @@
 <?php
 // Recuperar palavra-passe do admin
-// Não enviamos email de verdade, só mostra o aviso
+// Ainda não envia o email, o botão de demonstração abre a página do link
 $titulo = 'rapidSpot · Recuperar palavra-passe';
 $enviado = $_SERVER['REQUEST_METHOD'] === 'POST';
 $email = trim($_POST['email'] ?? '');
@@ -47,7 +47,9 @@ include __DIR__ . '/../includes/cabecalho.php';
 <?php
 aviso('aviso-link', 'email', 'Link enviado',
     'Consulte ' . $email . ' e siga as instruções. Se não encontrar a mensagem, verifique o correio não solicitado.',
-    '<div class="text-end"><a class="btn btn-rapidspot btn-admin" href="login.php">Voltar ao início de sessão</a></div>',
+    '<div class="d-flex justify-content-end gap-2">'
+    . '<a class="btn btn-secundario texto-link btn-admin" href="nova-passe.php">Abrir o link (demonstração)</a>'
+    . '<a class="btn btn-rapidspot btn-admin" href="login.php">Voltar ao início de sessão</a></div>',
     'Enviámos um link para recuperar a sua palavra-passe.', $enviado);
 
 include __DIR__ . '/../includes/rodape.php';

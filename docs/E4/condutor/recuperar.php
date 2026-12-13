@@ -1,6 +1,6 @@
 <?php
 // Recuperar palavra-passe
-// Não enviamos email de verdade, só mostra o aviso
+// Ainda não envia o email, o botão de demonstração abre a página do link
 $titulo = 'rapidSpot · Recuperar palavra-passe';
 $enviado = $_SERVER['REQUEST_METHOD'] === 'POST';
 include __DIR__ . '/../includes/cabecalho.php';
@@ -39,7 +39,8 @@ include __DIR__ . '/../includes/cabecalho.php';
 
 <?php
 aviso('aviso-link', 'email', 'Link enviado', 'Enviámos um link para o teu email',
-    '<button type="button" class="btn btn-rapidspot w-100" data-bs-dismiss="modal">OK</button>',
+    '<button type="button" class="btn btn-rapidspot w-100" data-bs-dismiss="modal">OK</button>'
+    . '<a class="btn btn-secundario texto-link w-100 mt-2" href="nova-passe.php">Abrir o link (demonstração)</a>',
     '', $enviado);
 
 include __DIR__ . '/../includes/rodape.php';
