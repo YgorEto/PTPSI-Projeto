@@ -716,3 +716,12 @@ body {
     font-size: 17px;
     margin-bottom: 0;
 }
+
+/* código da empresa */
+.codigo-atual {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--azul);
+    margin: 4px 0 6px;
+}
+.separador-admin { border-color: var(--borda); opacity: 1; margin: 22px 0; }

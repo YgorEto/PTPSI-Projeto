@@ -84,8 +84,8 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 | 15 | `admin/painel.php` | 21 | ✅ |
 | 16 | `admin/vagas.php` | 22, 27, 29, 30 | ✅ |
 | 17 | `admin/movimentos.php` | 24 | ✅ |
-| 18 | `admin/codigo.php` | 25, 23 | ⏳ próximo |
-| 19 | `admin/perfil.php` | 26, 28 | ⏳ |
+| 18 | `admin/codigo.php` | 25, 23 | ✅ |
+| 19 | `admin/perfil.php` | 26, 28 | ⏳ próximo |
 | 20 | `condutor/nova-passe.php` (fora do Figma) | — | ✅ |
 | 21 | `admin/nova-passe.php` (fora do Figma) | — | ✅ |
 
