@@ -41,13 +41,14 @@ $aviso_ocupada = false;
 $aviso_guardadas = false;
 
 if ($acao === 'acrescentar') {
-    // a nova vaga fica com o número a seguir ao maior
-    $maior = 0;
-    foreach ($lista as $n) {
-        $maior = max($maior, (int) substr($n, 1));
+    // a nova vaga fica com o número mais baixo que não existe (se tirar a A01, volta a ser a A01)
+    $numero = 1;
+    while (in_array(sprintf('A%02d', $numero), $lista)) {
+        $numero++;
     }
-    $nova = sprintf('A%02d', $maior + 1);
+    $nova = sprintf('A%02d', $numero);
     $lista[] = $nova;
+    sort($lista);
     $selecionada = $nova;
 } elseif ($acao === 'tirar' && $selecionada !== '') {
     $estado = $exemplo[$selecionada][0] ?? 'livre';
@@ -74,6 +75,9 @@ $total = count($vagas);
 $livres = $total - $ocupadas;
 $resumo = $total . ($total === 1 ? ' vaga' : ' vagas') . ' · ' . $livres . ($livres === 1 ? ' livre' : ' livres')
     . ' · ' . $ocupadas . ($ocupadas === 1 ? ' ocupada' : ' ocupadas');
+// a mesma coisa em frase, para o topo da página
+$resumo_frase = $total . ($total === 1 ? ' vaga' : ' vagas') . ': ' . $livres . ($livres === 1 ? ' livre' : ' livres')
+    . ' e ' . $ocupadas . ($ocupadas === 1 ? ' ocupada' : ' ocupadas');
 
 include __DIR__ . '/../includes/cabecalho.php';
 ?>
@@ -88,7 +92,8 @@ include __DIR__ . '/../includes/cabecalho.php';
             <div class="d-flex justify-content-between align-items-start mb-4">
                 <div>
                     <h1 class="titulo-admin">Gerir vagas</h1>
-                    <p class="texto-cinza mb-0">Acrescente ou retire as vagas do estacionamento.</p>
+                    <p class="texto-cinza mb-2">Acrescente ou retire as vagas do estacionamento.</p>
+                    <p class="total-vagas">O <?= htmlspecialchars($parque_nome) ?> tem <?= $resumo_frase ?>.</p>
                 </div>
                 <button type="submit" name="acao" value="guardar" class="btn btn-rapidspot btn-admin">Guardar alterações</button>
             </div>
@@ -202,7 +207,7 @@ if ($selecionada !== '') {
 }
 
 aviso('aviso-guardadas', 'sucesso', 'Vagas guardadas',
-    'O ' . $parque_nome . ' tem ' . $total . ' vagas: ' . $livres . ' livres e ' . $ocupadas . ' ocupadas.',
+    'O ' . $parque_nome . ' tem ' . $resumo_frase . '.',
     $fechar . 'Continuar</button></div>',
     'As alterações às vagas foram guardadas com sucesso.', $aviso_guardadas);
 

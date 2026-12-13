@@ -44,7 +44,17 @@ $ocupacao = round($ocupadas / $total * 100);
         </div>
 
         <div class="row g-4 mb-4">
-            <div class="col-md-4">
+            <div class="col-md-3">
+                <div class="cartao-admin estatistica">
+                    <div>
+                        <p class="texto-cinza mb-1">Total de vagas</p>
+                        <p class="numero mb-1"><?= $total ?></p>
+                        <p class="texto-cinza mb-0 small">Vagas no piso 0</p>
+                    </div>
+                    <span class="icone-estatistica"><i class="bi bi-grid-3x3-gap"></i></span>
+                </div>
+            </div>
+            <div class="col-md-3">
                 <div class="cartao-admin estatistica">
                     <div>
                         <p class="texto-cinza mb-1">Vagas livres</p>
@@ -54,7 +64,7 @@ $ocupacao = round($ocupadas / $total * 100);
                     <span class="icone-estatistica"><i class="bi bi-p-square"></i></span>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="cartao-admin estatistica">
                     <div>
                         <p class="texto-cinza mb-1">Vagas ocupadas</p>
@@ -64,7 +74,7 @@ $ocupacao = round($ocupadas / $total * 100);
                     <span class="icone-estatistica"><i class="bi bi-car-front"></i></span>
                 </div>
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <div class="cartao-admin estatistica">
                     <div>
                         <p class="texto-cinza mb-1">Ocupação total</p>
