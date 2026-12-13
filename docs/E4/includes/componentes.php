@@ -30,7 +30,7 @@ function data_por_extenso($data = null)
 // Aviso por cima da página (modal do Bootstrap)
 // $tipo: sucesso, email, erro ou info
 // $aberto = true para abrir logo quando a página carrega
-function aviso($id, $tipo, $titulo, $texto, $botoes, $destaque = '', $aberto = false)
+function aviso($id, $tipo, $titulo, $texto, $botoes, $destaque = '', $aberto = false, $com_icone = true)
 {
     $icones = [
         'sucesso' => 'bi-check-circle',
@@ -45,7 +45,9 @@ function aviso($id, $tipo, $titulo, $texto, $botoes, $destaque = '', $aberto = f
          aria-labelledby="<?= htmlspecialchars($id) ?>-titulo" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
-                <div class="aviso-icone aviso-<?= $tipo ?>"><i class="bi <?= $icone ?>"></i></div>
+                <?php if ($com_icone): ?>
+                    <div class="aviso-icone aviso-<?= $tipo ?>"><i class="bi <?= $icone ?>"></i></div>
+                <?php endif; ?>
                 <h2 class="aviso-titulo" id="<?= htmlspecialchars($id) ?>-titulo"><?= htmlspecialchars($titulo) ?></h2>
                 <?php if ($destaque !== ''): ?>
                     <p class="aviso-destaque<?= $tipo === 'erro' ? ' erro' : '' ?>"><?= htmlspecialchars($destaque) ?></p>

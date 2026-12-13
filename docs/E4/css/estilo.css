@@ -180,6 +180,40 @@ body {
     background-color: var(--amarelo);
     border-radius: 99px;
 }
+.ilustracao-lotacao {
+    height: 124px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+.ilustracao-lotacao .bi-car-front {
+    font-size: 52px;
+    color: var(--azul);
+}
+.linha-vaga {
+    width: 3px;
+    height: 84px;
+    background-color: var(--borda);
+}
+.p-azul {
+    width: 54px;
+    height: 54px;
+    border-radius: 10px;
+    background-color: var(--azul);
+    color: var(--branco);
+    font-size: 32px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    margin-left: 8px;
+}
+.lotacao-numeros {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--azul);
+    margin-bottom: 10px;
+}
 .texto-cheio {
     color: var(--vermelho);
     font-size: 26px;
