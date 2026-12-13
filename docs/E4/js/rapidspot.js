@@ -19,6 +19,16 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+    // muda o texto "Vaga X selecionada" quando se escolhe outra vaga
+    var textoVaga = document.getElementById('vaga-selecionada');
+    if (textoVaga) {
+        document.querySelectorAll('.grelha-vagas input').forEach(function (vaga) {
+            vaga.addEventListener('change', function () {
+                textoVaga.textContent = 'Vaga ' + vaga.value + ' selecionada';
+            });
+        });
+    }
+
     // abre os avisos que têm a classe aviso-abrir
     document.querySelectorAll('.aviso-abrir').forEach(function (aviso) {
         new bootstrap.Modal(aviso).show();
