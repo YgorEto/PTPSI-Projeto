@@ -70,8 +70,8 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 | 2 | `condutor/criar-conta.php` | 2 | ✅ |
 | 3 | `condutor/recuperar.php` (aviso "Link enviado" depois do POST) | 3, 4 | ✅ |
 | 4 | `condutor/inicio.php` (`?estado=cheio`, `?estado=codigo`) | 5, 7, 8 | ✅ |
-| 5 | `condutor/perfil.php` | 6 | ⏳ próximo |
-| 6 | `condutor/entrada.php` | 9 | ⏳ |
+| 5 | `condutor/perfil.php` | 6 | ✅ |
+| 6 | `condutor/entrada.php` | 9 | ⏳ próximo |
 | 7 | `condutor/entrada-expirada.php` | 10 | ⏳ |
 | 8 | `condutor/vaga.php` | 11, 12, 14 | ⏳ |
 | 9 | `condutor/vaga-ocupada.php` | 13 | ⏳ |

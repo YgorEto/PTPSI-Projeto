@@ -312,6 +312,25 @@ body {
 }
 .cartao-slogan i { font-size: 24px; }
 
+/* perfil do condutor */
+.avatar-condutor {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--azul);
+    color: var(--branco);
+    font-size: 24px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+.nome-perfil {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--azul);
+}
+
 .barra-condutor {
     background-color: var(--azul);
     padding: 18px 22px;
