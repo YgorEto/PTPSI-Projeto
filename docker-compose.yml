@@ -1,0 +1,39 @@
+services:
+  web:
+    build: ./docker
+    ports:
+      - "8080:80"
+    volumes:
+      - ./docs/E4:/var/www/html
+    environment:
+      BD_SERVIDOR: db
+      BD_UTILIZADOR: root
+      BD_PASSE: root
+      BD_NOME: rapidspot
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --skip-character-set-client-handshake
+    volumes:
+      - dados_bd:/var/lib/mysql
+      - ./docs/E3/schemaRapidspot1.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./docs/E3/dadosRapidSpot1.sql:/docker-entrypoint-initdb.d/02-dados.sql:ro
+      - ./docker/03-senhas-teste.sql:/docker-entrypoint-initdb.d/03-senhas-teste.sql:ro
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    depends_on:
+      - db
+
+volumes:
+  dados_bd:
