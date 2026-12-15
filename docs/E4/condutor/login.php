@@ -1,5 +1,39 @@
 <?php
-// Login do condutor (ainda sem BD)
+// Login do condutor.
+require __DIR__ . '/../includes/sessao.php';
+require __DIR__ . '/../includes/ligacao.php';
+
+// Quem já entrou não precisa de ver o login
+if (isset($_SESSION['perfil']) && $_SESSION['perfil'] === 'condutor') {
+    header('Location: /condutor/inicio.php');
+    exit;
+}
+
+$erro = '';
+$email = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $email = trim($_POST['email'] ?? '');
+    $palavra_passe = $_POST['palavra_passe'] ?? '';
+
+    // Procura o condutor pelo email
+    $comando = mysqli_prepare($ligacao, "SELECT id_utilizador, nome, palavra_passe, perfil FROM utilizador WHERE email = ? AND perfil = 'condutor'");
+    mysqli_stmt_bind_param($comando, 's', $email);
+    mysqli_stmt_execute($comando);
+    $utilizador = mysqli_fetch_assoc(mysqli_stmt_get_result($comando));
+
+    if ($utilizador && password_verify($palavra_passe, $utilizador['palavra_passe'])) {
+        session_regenerate_id(true);
+        $_SESSION['id_utilizador'] = $utilizador['id_utilizador'];
+        $_SESSION['nome'] = $utilizador['nome'];
+        $_SESSION['perfil'] = $utilizador['perfil'];
+        header('Location: /condutor/inicio.php');
+        exit;
+    }
+
+    $erro = 'Email ou palavra-passe incorretos.';
+}
+
 $titulo = 'rapidSpot · Entrar';
 include __DIR__ . '/../includes/cabecalho.php';
 ?>
@@ -11,11 +45,15 @@ include __DIR__ . '/../includes/cabecalho.php';
         <h1 class="titulo">Bem-Vindo</h1>
         <p class="subtitulo">O teu lugar começa aqui.</p>
 
+        <?php if ($erro !== '') { ?>
+            <div class="alert alert-danger"><?= htmlspecialchars($erro) ?></div>
+        <?php } ?>
+
         <form method="post" action="login.php">
             <div class="campo">
                 <label class="rotulo" for="email">Email</label>
                 <div class="campo-caixa">
-                    <input class="form-control" type="email" id="email" name="email"
+                    <input class="form-control" type="email" id="email" name="email" maxlength="100" value="<?= htmlspecialchars($email) ?>"
                            placeholder="ana.martins@exemplo.pt" autocomplete="email" required>
                     <i class="bi bi-envelope icone-campo" aria-hidden="true"></i>
                 </div>

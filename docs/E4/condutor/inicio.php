@@ -1,11 +1,14 @@
 <?php
-// Página inicial do condutor (dados de teste por agora)
+// Página inicial do condutor (parques ainda com dados de teste)
+require __DIR__ . '/../includes/sessao.php';
+exigir_perfil('condutor');
+
 // ?estado=cheio mostra o parque cheio, ?estado=codigo abre o pedido do código
 $titulo = 'rapidSpot · Início';
 $pagina = 'inicio';
 $estado = $_GET['estado'] ?? '';
 
-$nome = 'Ana';
+$nome = $_SESSION['nome'];
 $parques = ['Parque do Oriente', 'Parque TechRibatejo'];
 $total_vagas = 20;
 $livres = $estado === 'cheio' ? 0 : 12;
