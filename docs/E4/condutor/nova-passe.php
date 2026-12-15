@@ -1,14 +1,19 @@
 <?php
 // Página do link do email: definir a nova palavra-passe
-// Por agora só valida os campos, ainda não grava na BD
+require __DIR__ . '/../includes/ligacao.php';
+require __DIR__ . '/../includes/recuperacao.php';
+
 $titulo = 'rapidSpot · Nova palavra-passe';
-$link_invalido = ($_GET['estado'] ?? '') === 'invalido';
+// O código vem no link (GET) e depois no formulário (campo escondido)
+$codigo = $_GET['codigo'] ?? $_POST['codigo'] ?? '';
+$recuperacao = procurar_recuperacao($ligacao, $codigo, 'condutor');
+$link_invalido = !$recuperacao;
 
 $erro_nova = '';
 $erro_confirmar = '';
 $guardado = false;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (!$link_invalido && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $nova = $_POST['nova_passe'] ?? '';
     $confirmar = $_POST['confirmar_passe'] ?? '';
 
@@ -17,6 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($nova !== $confirmar) {
         $erro_confirmar = 'As palavras-passe não são iguais.';
     } else {
+        usar_recuperacao($ligacao, $recuperacao, $nova);
         $guardado = true;
     }
 }
@@ -49,6 +55,7 @@ include __DIR__ . '/../includes/cabecalho.php';
             <p class="subtitulo">Escolhe uma nova palavra-passe para a tua conta.</p>
 
             <form method="post" action="nova-passe.php">
+                <input type="hidden" name="codigo" value="<?= htmlspecialchars($codigo) ?>">
                 <div class="campo<?= $erro_nova ? ' com-erro' : '' ?>">
                     <label class="rotulo" for="nova_passe">Nova palavra-passe</label>
                     <div class="campo-caixa">

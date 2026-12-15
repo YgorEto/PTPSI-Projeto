@@ -1,8 +1,22 @@
 <?php
 // Recuperar palavra-passe
-// Ainda não envia o email, o botão de demonstração abre a página do link
+// Ainda não envia o email: o botão de demonstração abre o link que seria enviado
+require __DIR__ . '/../includes/ligacao.php';
+require __DIR__ . '/../includes/recuperacao.php';
+
 $titulo = 'rapidSpot · Recuperar palavra-passe';
 $enviado = $_SERVER['REQUEST_METHOD'] === 'POST';
+$codigo = '';
+if ($enviado) {
+    // Se o email não tiver conta, o aviso aparece na mesma (não se revela quem tem conta)
+    $codigo = criar_recuperacao($ligacao, trim($_POST['email'] ?? ''), 'condutor');
+}
+
+// Botão que faz de email (só aparece se a conta existir)
+$demonstracao = '';
+if ($codigo !== '') {
+    $demonstracao = 'nova-passe.php?codigo=' . $codigo;
+}
 include __DIR__ . '/../includes/cabecalho.php';
 ?>
 <div class="ecra-condutor">
@@ -40,7 +54,7 @@ include __DIR__ . '/../includes/cabecalho.php';
 <?php
 aviso('aviso-link', 'email', 'Link enviado', 'Enviámos um link para o teu email',
     '<button type="button" class="btn btn-rapidspot w-100" data-bs-dismiss="modal">OK</button>'
-    . '<a class="btn btn-secundario texto-link w-100 mt-2" href="nova-passe.php">Abrir o link (demonstração)</a>',
+    . ($demonstracao !== '' ? '<a class="btn btn-secundario texto-link w-100 mt-2" href="' . $demonstracao . '">Abrir o link (demonstração)</a>' : ''),
     '', $enviado);
 
 include __DIR__ . '/../includes/rodape.php';
