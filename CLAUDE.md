@@ -48,6 +48,7 @@ Com **Docker** (já não se usa o XAMPP):
 - Alterações à BD (num ficheiro à parte em `docs/E4/`, sem mexer nos ficheiros da E3): `estacionamento.id_empresa` passa a aceitar NULL (NULL = parque sem empresa) e tabela nova `recuperacao` (recuperar palavra-passe).
 - A linha da tabela `condutor` é criada sozinha na primeira entrada num parque.
 - Cancela simulada: página `/cancela.php` (escrever a senha → "abre"/"não abre" com motivo) **e** botão atalho no ecrã do QR que faz a mesma validação.
+- **Pedir outra vaga com motivo** (não está no Figma, mas a tabela `pedido_outra_vaga` da E3 pede-o): o aviso "Pedir outra vaga" do `vaga.php` ganha o "Motivo" em rádio (A vaga está ocupada ou obstruída / O meu veículo não cabe / Outro = `ocupada_ou_obstruida`, `veiculo_nao_cabe`, `outro`) e "Descrição (opcional)" (até 255 caracteres). "Pedir nova vaga" grava o pedido com estado `por_analisar` e segue para a grelha `vaga-ocupada.php`. Visual e gravação feitos juntos na etapa 8; mostrar os pedidos ao admin decide-se na etapa 9.
 
 ## Etapas
 Estados: ✅ feita · 🔄 em curso · ⏳ por fazer
@@ -62,7 +63,7 @@ Estados: ✅ feita · 🔄 em curso · ⏳ por fazer
 | 5 | Ligar início + perfil: parques reais, lotação real, "Cheio", regra do código da empresa | ✅ (o menu abre no parque da empresa do condutor ou num sem empresa; `?estado=cheio` e `?estado=codigo` deixaram de existir, vêm dos dados reais) |
 | 6 | Pedir entrada: senha + QR verdadeiros, contador, expiração | ⏳ |
 | 7 | Cancela: `/cancela.php` + botão atalho; valida senha, dá a 1.ª vaga livre, regista entrada/saída | ⏳ |
-| 8 | Ligar Minha vaga + saída: confirmar, estacionei noutra, pedir outra vaga, libertar vaga | ⏳ |
+| 8 | Ligar Minha vaga + saída: confirmar, estacionei noutra, pedir outra vaga (com motivo e descrição no aviso, ver "Decisões"), libertar vaga | ⏳ |
 | 9 | Ligar administrador: login, recuperar palavra-passe, painel, gerir vagas, entradas e saídas, código, perfil | ⏳ |
 | 10 | Testes finais telemóvel/PC, revisão, README | ⏳ |
 | 11 | Publicar online no **Railway** (site pelo `docker/Dockerfile` + MySQL do Railway; o Dockerfile tem de copiar `docs/E4` e usar a porta `PORT`; importar a E3 e `docs/E4/alteracoes-bd.sql`; confirmar os limites do plano gratuito e que o Brevo envia de lá) | ⏳ |
