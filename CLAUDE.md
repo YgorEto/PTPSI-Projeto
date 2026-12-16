@@ -7,7 +7,8 @@ Lê isto no início de cada conversa. Quando uma etapa ou ecrã for validado, at
 - **2026-12-15:** passámos do XAMPP para o **Docker** (commit 5d49bd6). A BD é criada sozinha com a E3 + os scripts em `docker/`. Ligados à BD: login, criar conta e início (só o nome) do condutor (87d3a1a); recuperar palavra-passe do condutor e do admin, ainda sem email (bb0802c). CSS/JS com `?v=` para não ficarem na cache (70d5318).
 - **2026-12-16:** etapas 3 e 4 acabadas: tudo o que muda a BD está em `docs/E4/alteracoes-bd.sql` (palavras-passe `teste123`, `id_empresa` NULL + Parque Municipal do Cartaxo sem empresa, tabela `recuperacao` com o código cifrado); email da recuperação pelo Brevo (`includes/email.php`, chave no `config.php`; sem chave aparece o botão de demonstração).
 - Por testar: envio real pelo Brevo (pôr `$BREVO_CHAVE` e `$EMAIL_REMETENTE` no `config.php`). Quem já tinha a BD tem de a recriar (`docker compose down -v` e `docker compose up -d`) por causa do `alteracoes-bd.sql`.
-- **Próximo: etapa 5 (início + perfil):** o menu mostra todos os parques; parque de empresa pede o código se o condutor não o tiver; parque sem empresa entra qualquer um; a linha de `condutor` é criada na primeira entrada.
+- **2026-12-16 (tarde):** etapa 5 acabada: início com parques e lotação reais, "Cheio", pedido do código (o código certo fica no perfil, `utilizador.id_empresa`); perfil grava nome, email e código da empresa.
+- **Próximo: etapa 6 (pedir entrada):** `entrada.php?parque=id` com senha + QR verdadeiros, contador e expiração; criar a linha de `condutor` na primeira entrada.
 
 ## O projeto
 - Cadeira PTPSI (IPSantarém). Equipa: Ygor Eto e Lucas Santos.
@@ -58,7 +59,7 @@ Estados: ✅ feita · 🔄 em curso · ⏳ por fazer
 | 2 | Ecrãs do Figma (só front end, dados de exemplo) — ver "Ecrãs" abaixo | ✅ |
 | 3 | Base de dados: criar BD com a E3 + `docs/E4/alteracoes-bd.sql` (id_empresa NULL, parque sem empresa, tabela `recuperacao`, palavras-passe de teste reais com `password_hash`); `config.php` (BD, Brevo, endereço do site) | ✅ (as alterações estão em `docs/E4/alteracoes-bd.sql`, que o Docker corre depois da E3) |
 | 4 | Ligar conta do condutor à BD: criar conta, login, sair, recuperar palavra-passe (email pelo Brevo + `nova-passe.php`) | ✅ (também o recuperar do admin; sem chave do Brevo no `config.php` aparece o botão "Abrir o link (demonstração)") |
-| 5 | Ligar início + perfil: parques reais, lotação real, "Cheio", regra do código da empresa | ⏳ próximo (o início já pede login e mostra o nome da sessão) |
+| 5 | Ligar início + perfil: parques reais, lotação real, "Cheio", regra do código da empresa | ✅ (o menu abre no parque da empresa do condutor ou num sem empresa; `?estado=cheio` e `?estado=codigo` deixaram de existir, vêm dos dados reais) |
 | 6 | Pedir entrada: senha + QR verdadeiros, contador, expiração | ⏳ |
 | 7 | Cancela: `/cancela.php` + botão atalho; valida senha, dá a 1.ª vaga livre, regista entrada/saída | ⏳ |
 | 8 | Ligar Minha vaga + saída: confirmar, estacionei noutra, pedir outra vaga, libertar vaga | ⏳ |
