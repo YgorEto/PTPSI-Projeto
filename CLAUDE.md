@@ -5,7 +5,9 @@ Lê isto no início de cada conversa. Quando uma etapa ou ecrã for validado, at
 ## Onde parámos (atualizar no fim de cada sessão)
 - **2026-12-13:** etapa 2 acabada (commit 056bf8e): os 19 ecrãs do Figma e as 2 páginas `nova-passe.php`, só com dados de exemplo.
 - **2026-12-15:** passámos do XAMPP para o **Docker** (commit 5d49bd6). A BD é criada sozinha com a E3 + os scripts em `docker/`. Ligados à BD: login, criar conta e início (só o nome) do condutor (87d3a1a); recuperar palavra-passe do condutor e do admin, ainda sem email (bb0802c). CSS/JS com `?v=` para não ficarem na cache (70d5318).
-- **Próximo: etapa 5 (início + perfil).** Ainda falta da etapa 3: `estacionamento.id_empresa` aceitar NULL (parque sem empresa) e o Brevo; decidir se os scripts da BD ficam em `docker/` ou passam para `docs/E4/alteracoes-bd.sql`.
+- **2026-12-16:** etapas 3 e 4 acabadas: tudo o que muda a BD está em `docs/E4/alteracoes-bd.sql` (palavras-passe `teste123`, `id_empresa` NULL + Parque Municipal do Cartaxo sem empresa, tabela `recuperacao` com o código cifrado); email da recuperação pelo Brevo (`includes/email.php`, chave no `config.php`; sem chave aparece o botão de demonstração).
+- Por testar: envio real pelo Brevo (pôr `$BREVO_CHAVE` e `$EMAIL_REMETENTE` no `config.php`). Quem já tinha a BD tem de a recriar (`docker compose down -v` e `docker compose up -d`) por causa do `alteracoes-bd.sql`.
+- **Próximo: etapa 5 (início + perfil):** o menu mostra todos os parques; parque de empresa pede o código se o condutor não o tiver; parque sem empresa entra qualquer um; a linha de `condutor` é criada na primeira entrada.
 
 ## O projeto
 - Cadeira PTPSI (IPSantarém). Equipa: Ygor Eto e Lucas Santos.
@@ -23,7 +25,7 @@ Com **Docker** (já não se usa o XAMPP):
 4. Na raiz do projeto: `docker compose up -d --build` (parar: `docker compose down`).
 5. **Abrir:** http://localhost:8080/condutor/login.php (condutor), http://localhost:8080/admin/login.php (administrador) e http://localhost:8081 (phpMyAdmin).
 - Contentores (`docker-compose.yml`): `web` (PHP 8.3 + Apache, `docker/Dockerfile`, a pasta `docs/E4` está ligada, as mudanças aparecem logo), `db` (MySQL 8.0) e `phpmyadmin`.
-- A BD é criada sozinha **só na primeira vez**: `docs/E3/schemaRapidspot1.sql`, `docs/E3/dadosRapidSpot1.sql`, `docker/03-senhas-teste.sql` (todas as contas de exemplo com a palavra-passe `teste123`), `docker/04-recuperacao.sql` (tabela `recuperacao`). Depois de mudar ou acrescentar um script, recriar a BD: `docker compose down -v` e `docker compose up -d` (apaga os dados criados à mão).
+- A BD é criada sozinha **só na primeira vez**: `docs/E3/schemaRapidspot1.sql`, `docs/E3/dadosRapidSpot1.sql`, `docs/E4/alteracoes-bd.sql` (todas as contas de exemplo com a palavra-passe `teste123`, parque sem empresa, tabela `recuperacao`). Depois de mudar ou acrescentar um script, recriar a BD: `docker compose down -v` e `docker compose up -d` (apaga os dados criados à mão).
 - Problemas comuns: `docker compose` dá erro de ligação → o Docker Desktop não está aberto; o navegador mostra CSS antigo → Ctrl+F5.
 - Ficheiros que **não** vão para o GitHub e não são precisos para correr: `CLAUDE.local.md`, `.superpowers/`, `docs/superpowers/`, `config.php`.
 
@@ -39,7 +41,7 @@ Com **Docker** (já não se usa o XAMPP):
 - Seguir as tabelas da E3. **Sem matrícula**: onde o Figma diz "Matrícula" mostra-se "Condutor" (nome).
 - Ordem das vagas = `piso, numero` (não há coluna de ordem): **sem botões Subir/Descer** no Gerir vagas.
 - Entradas/saídas e hora de entrada vêm de `senha.usada_em`; expiração calculada de `senha.criada_em`.
-- Recuperar palavra-passe **a sério** (decidido depois dos ecrãs do Figma, é uma evolução do projeto): o pedido gera um código aleatório (guardado cifrado, expira em 1 hora, só serve uma vez) numa tabela nova `recuperacao`; o email é enviado com PHPMailer pelo **Brevo** (gratuito, funciona no Docker e no alojamento online; chave no `config.php`); o link abre `nova-passe.php` (condutor e admin) com "Nova palavra-passe" + "Confirmar palavra-passe". O aviso "Link enviado" aparece sempre, mesmo que o email não exista. O endereço do site para o link fica no `config.php`.
+- Recuperar palavra-passe **a sério** (decidido depois dos ecrãs do Figma, é uma evolução do projeto): o pedido gera um código aleatório (guardado cifrado, expira em 1 hora, só serve uma vez) numa tabela nova `recuperacao`; o email é enviado pela API do **Brevo** (`includes/email.php`, com curl, sem PHPMailer) (gratuito, funciona no Docker e no alojamento online; chave no `config.php`); o link abre `nova-passe.php` (condutor e admin) com "Nova palavra-passe" + "Confirmar palavra-passe". O aviso "Link enviado" aparece sempre, mesmo que o email não exista. O endereço do site para o link fica no `config.php`.
 - No fim o site vai para um alojamento gratuito com BD MySQL a sério (etapa 11).
 - 2 tipos de parque: **de empresa** (só gera QR quem tem o código dessa empresa no perfil) e **sem empresa** (qualquer condutor gera QR). O condutor pode ter ou não código.
 - Alterações à BD (num ficheiro à parte em `docs/E4/`, sem mexer nos ficheiros da E3): `estacionamento.id_empresa` passa a aceitar NULL (NULL = parque sem empresa) e tabela nova `recuperacao` (recuperar palavra-passe).
@@ -54,15 +56,15 @@ Estados: ✅ feita · 🔄 em curso · ⏳ por fazer
 | 0 | Estrutura base: includes (cabeçalho, rodapé, sessão, ligação), config.example.php, index.php de teste | ✅ |
 | 1 | Peças comuns: `css/estilo.css`, `includes/componentes.php`, barras, rodapé do admin, `js/rapidspot.js` (as amostras em `/amostra/` foram apagadas no fim da etapa 2) | ✅ |
 | 2 | Ecrãs do Figma (só front end, dados de exemplo) — ver "Ecrãs" abaixo | ✅ |
-| 3 | Base de dados: criar BD com a E3 + `docs/E4/alteracoes-bd.sql` (id_empresa NULL, parque sem empresa, tabela `recuperacao`, palavras-passe de teste reais com `password_hash`); `config.php` (BD, Brevo, endereço do site) | 🔄 BD no Docker, `teste123` e `recuperacao` feitos (em `docker/`); falta id_empresa NULL + parque sem empresa e o Brevo no `config.php` |
-| 4 | Ligar conta do condutor à BD: criar conta, login, sair, recuperar palavra-passe (email pelo Brevo + `nova-passe.php`) | 🔄 tudo feito, também o recuperar do admin; falta o email pelo Brevo (por agora o link aparece no botão "Abrir o link (demonstração)") e guardar o código cifrado |
+| 3 | Base de dados: criar BD com a E3 + `docs/E4/alteracoes-bd.sql` (id_empresa NULL, parque sem empresa, tabela `recuperacao`, palavras-passe de teste reais com `password_hash`); `config.php` (BD, Brevo, endereço do site) | ✅ (as alterações estão em `docs/E4/alteracoes-bd.sql`, que o Docker corre depois da E3) |
+| 4 | Ligar conta do condutor à BD: criar conta, login, sair, recuperar palavra-passe (email pelo Brevo + `nova-passe.php`) | ✅ (também o recuperar do admin; sem chave do Brevo no `config.php` aparece o botão "Abrir o link (demonstração)") |
 | 5 | Ligar início + perfil: parques reais, lotação real, "Cheio", regra do código da empresa | ⏳ próximo (o início já pede login e mostra o nome da sessão) |
 | 6 | Pedir entrada: senha + QR verdadeiros, contador, expiração | ⏳ |
 | 7 | Cancela: `/cancela.php` + botão atalho; valida senha, dá a 1.ª vaga livre, regista entrada/saída | ⏳ |
 | 8 | Ligar Minha vaga + saída: confirmar, estacionei noutra, pedir outra vaga, libertar vaga | ⏳ |
 | 9 | Ligar administrador: login, recuperar palavra-passe, painel, gerir vagas, entradas e saídas, código, perfil | ⏳ |
 | 10 | Testes finais telemóvel/PC, revisão, README | ⏳ |
-| 11 | Publicar online no **Railway** (site pelo `docker/Dockerfile` + MySQL do Railway; o Dockerfile tem de copiar `docs/E4` e usar a porta `PORT`; importar a E3 e os scripts de `docker/`; confirmar os limites do plano gratuito e que o Brevo envia de lá) | ⏳ |
+| 11 | Publicar online no **Railway** (site pelo `docker/Dockerfile` + MySQL do Railway; o Dockerfile tem de copiar `docs/E4` e usar a porta `PORT`; importar a E3 e `docs/E4/alteracoes-bd.sql`; confirmar os limites do plano gratuito e que o Brevo envia de lá) | ⏳ |
 
 ## Peças comuns (usar sempre, não repetir HTML/CSS)
 - Página: `$titulo` → `include includes/cabecalho.php` … `include includes/rodape.php`.
@@ -125,4 +127,4 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 - README da E3: nomes dos ficheiros não batem com os reais e falta a versão do MySQL.
 - Validade da senha: âmbito diz 15 min, Figma mostra 5 min — decidir.
 - O âmbito fala de "administrador da app"; a BD só tem `condutor` e `administrador` (preparar parques direto na BD).
-- As palavras-passe dos dados da E3 são hashes falsos: resolvido com `docker/03-senhas-teste.sql` (todas `teste123`), sem mexer na E3.
+- As palavras-passe dos dados da E3 são hashes falsos: resolvido em `docs/E4/alteracoes-bd.sql` (todas `teste123`), sem mexer na E3.

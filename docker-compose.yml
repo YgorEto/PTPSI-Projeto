@@ -22,8 +22,7 @@ services:
       - dados_bd:/var/lib/mysql
       - ./docs/E3/schemaRapidspot1.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ./docs/E3/dadosRapidSpot1.sql:/docker-entrypoint-initdb.d/02-dados.sql:ro
-      - ./docker/03-senhas-teste.sql:/docker-entrypoint-initdb.d/03-senhas-teste.sql:ro
-      - ./docker/04-recuperacao.sql:/docker-entrypoint-initdb.d/04-recuperacao.sql:ro
+      - ./docs/E4/alteracoes-bd.sql:/docker-entrypoint-initdb.d/03-alteracoes-bd.sql:ro
 
   phpmyadmin:
     image: phpmyadmin:latest

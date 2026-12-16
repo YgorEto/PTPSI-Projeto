@@ -4,7 +4,7 @@ require __DIR__ . '/../includes/ligacao.php';
 require __DIR__ . '/../includes/recuperacao.php';
 
 $titulo = 'rapidSpot · Nova palavra-passe';
-// O código vem no link (GET) e depois no formulário (campo escondido)
+// código do link (vem no endereço e depois no formulário)
 $codigo = $_GET['codigo'] ?? $_POST['codigo'] ?? '';
 $recuperacao = procurar_recuperacao($ligacao, $codigo, 'condutor');
 $link_invalido = !$recuperacao;

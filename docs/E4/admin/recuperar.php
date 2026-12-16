@@ -1,21 +1,26 @@
 <?php
 // Recuperar palavra-passe do admin
-// Ainda não envia o email: o botão de demonstração abre o link que seria enviado
 require __DIR__ . '/../includes/ligacao.php';
 require __DIR__ . '/../includes/recuperacao.php';
+require __DIR__ . '/../includes/email.php';
 
 $titulo = 'rapidSpot · Recuperar palavra-passe';
 $enviado = $_SERVER['REQUEST_METHOD'] === 'POST';
 $codigo = '';
 if ($enviado) {
-    // Se o email não tiver conta, o aviso aparece na mesma (não se revela quem tem conta)
+    // o aviso aparece sempre, mesmo sem conta
     $codigo = criar_recuperacao($ligacao, trim($_POST['email'] ?? ''), 'administrador');
 }
 
-// Botão que faz de email (só aparece se a conta existir)
 $demonstracao = '';
 if ($codigo !== '') {
-    $demonstracao = 'nova-passe.php?codigo=' . $codigo;
+    $link = $SITE_ENDERECO . '/admin/nova-passe.php?codigo=' . $codigo;
+    if ($BREVO_CHAVE === '') {
+        // sem Brevo: o botão de demonstração faz de email
+        $demonstracao = $link;
+    } else {
+        enviar_link_recuperacao(trim($_POST['email']), $link);
+    }
 }
 $email = trim($_POST['email'] ?? '');
 if ($email === '') {
