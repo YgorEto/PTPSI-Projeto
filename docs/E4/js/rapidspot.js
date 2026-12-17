@@ -29,6 +29,26 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    // desenha o QR com a senha
+    document.querySelectorAll('[data-qr]').forEach(function (caixa) {
+        new QRCode(caixa, { text: caixa.dataset.qr, width: 180, height: 180 });
+    });
+
+    // contador da validade; a zero vai para a página de expirada
+    var contador = document.querySelector('[data-segundos]');
+    if (contador) {
+        var fim = Date.now() + contador.dataset.segundos * 1000;
+        var atualizar = function () {
+            var resta = Math.max(0, Math.round((fim - Date.now()) / 1000));
+            contador.textContent = Math.floor(resta / 60) + ':' + String(resta % 60).padStart(2, '0');
+            if (resta === 0) {
+                clearInterval(relogio);
+                location.href = contador.dataset.expira;
+            }
+        };
+        var relogio = setInterval(atualizar, 1000);
+    }
+
     // abre os avisos que têm a classe aviso-abrir
     document.querySelectorAll('.aviso-abrir').forEach(function (aviso) {
         new bootstrap.Modal(aviso).show();

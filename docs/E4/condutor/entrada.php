@@ -1,12 +1,48 @@
 <?php
-// QR e senha para entrar no parque (dados de teste por agora)
+// QR e senha para entrar no parque
+require __DIR__ . '/../includes/sessao.php';
+require __DIR__ . '/../includes/ligacao.php';
+require __DIR__ . '/../includes/senha.php';
+exigir_perfil('condutor');
+
 $titulo = 'rapidSpot · A tua entrada';
 $pagina = 'entrada';
+$id_utilizador = $_SESSION['id_utilizador'];
+$id_parque = (int) ($_GET['parque'] ?? 0);
 
-$parque = 'Parque do Oriente';
+// o parque tem de existir
+$comando = mysqli_prepare($ligacao,
+    "SELECT e.nome, e.id_empresa, u.id_empresa AS minha_empresa,
+            (SELECT COUNT(*) FROM vaga v WHERE v.id_estacionamento = e.id_estacionamento AND v.estado = 'livre') AS livres
+     FROM estacionamento e, utilizador u
+     WHERE e.id_estacionamento = ? AND u.id_utilizador = ?");
+mysqli_stmt_bind_param($comando, 'ii', $id_parque, $id_utilizador);
+mysqli_stmt_execute($comando);
+$parque = mysqli_fetch_assoc(mysqli_stmt_get_result($comando));
+
+// sem empresa ou da minha empresa, e com vagas livres
+$pode_entrar = $parque
+    && ($parque['id_empresa'] === null || $parque['id_empresa'] == $parque['minha_empresa'])
+    && $parque['livres'] > 0;
+if (!$pode_entrar) {
+    header('Location: /condutor/inicio.php');
+    exit;
+}
+
+$id_condutor = id_condutor($ligacao, $id_utilizador, $id_parque);
+
+// passou o tempo: só se gera outra com "Tentar de novo"
+if (!isset($_GET['nova']) && senha_expirada($ligacao, $id_condutor)) {
+    header('Location: /condutor/entrada-expirada.php?parque=' . $id_parque);
+    exit;
+}
+
+$dados = senha_entrada($ligacao, $id_condutor, $id_parque);
 $tipo_senha = 'entrada';
-$senha = '483 729';
-$tempo = '4:59';
+$qr_texto = $dados['codigo'];
+$senha = substr($dados['codigo'], 0, 3) . ' ' . substr($dados['codigo'], 3);
+$segundos = $dados['segundos'];
+$tempo = intdiv($segundos, 60) . ':' . sprintf('%02d', $segundos % 60);
 
 include __DIR__ . '/../includes/cabecalho.php';
 ?>
@@ -19,12 +55,13 @@ include __DIR__ . '/../includes/cabecalho.php';
         <h1 class="titulo">A tua entrada</h1>
         <p class="subtitulo mb-3">Apresenta o QR na cancela ou utiliza a senha de entrada.</p>
 
-        <p class="local"><i class="bi bi-geo-alt" aria-hidden="true"></i> <?= htmlspecialchars($parque) ?></p>
+        <p class="local"><i class="bi bi-geo-alt" aria-hidden="true"></i> <?= htmlspecialchars($parque['nome']) ?></p>
 
         <?php include __DIR__ . '/../includes/cartao-qr.php'; ?>
 
         <div class="cartao validade">
-            <i class="bi bi-clock" aria-hidden="true"></i> Válido <?= htmlspecialchars($tempo) ?>
+            <i class="bi bi-clock" aria-hidden="true"></i> Válido
+            <span data-segundos="<?= $segundos ?>" data-expira="entrada-expirada.php?parque=<?= $id_parque ?>"><?= $tempo ?></span>
         </div>
 
         <!-- para a demonstração: faz de conta que a cancela leu o QR -->
@@ -32,4 +69,5 @@ include __DIR__ . '/../includes/cabecalho.php';
 
     </main>
 </div>
+<script src="/js/qrcode.min.js?v=<?= filemtime(__DIR__ . '/../js/qrcode.min.js') ?>"></script>
 <?php include __DIR__ . '/../includes/rodape.php'; ?>

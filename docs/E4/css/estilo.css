@@ -725,3 +725,10 @@ body {
     margin: 4px 0 6px;
 }
 .separador-admin { border-color: var(--borda); opacity: 1; margin: 22px 0; }
+
+/* QR verdadeiro da entrada */
+.qr {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 14px;
+}

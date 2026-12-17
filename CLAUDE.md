@@ -8,7 +8,8 @@ Lê isto no início de cada conversa. Quando uma etapa ou ecrã for validado, at
 - **2026-12-16:** etapas 3 e 4 acabadas: tudo o que muda a BD está em `docs/E4/alteracoes-bd.sql` (palavras-passe `teste123`, `id_empresa` NULL + Parque Municipal do Cartaxo sem empresa, tabela `recuperacao` com o código cifrado); email da recuperação pelo Brevo (`includes/email.php`, chave no `config.php`; sem chave aparece o botão de demonstração).
 - Por testar: envio real pelo Brevo (pôr `$BREVO_CHAVE` e `$EMAIL_REMETENTE` no `config.php`). Quem já tinha a BD tem de a recriar (`docker compose down -v` e `docker compose up -d`) por causa do `alteracoes-bd.sql`.
 - **2026-12-16 (tarde):** etapa 5 acabada: início com parques e lotação reais, "Cheio", pedido do código (o código certo fica no perfil, `utilizador.id_empresa`); perfil grava nome, email e código da empresa.
-- **Próximo: etapa 6 (pedir entrada):** `entrada.php?parque=id` com senha + QR verdadeiros, contador e expiração; criar a linha de `condutor` na primeira entrada.
+- **2026-12-17:** etapa 6 acabada: `entrada.php?parque=id` com senha real (6 algarismos, válida 5 min, `includes/senha.php`), QR verdadeiro (`js/qrcode.min.js`), contador e expiração; a linha de `condutor` é criada na primeira entrada.
+- **Próximo: etapa 7 (cancela):** `/cancela.php` + botão atalho no ecrã do QR.
 
 ## O projeto
 - Cadeira PTPSI (IPSantarém). Equipa: Ygor Eto e Lucas Santos.
@@ -61,7 +62,7 @@ Estados: ✅ feita · 🔄 em curso · ⏳ por fazer
 | 3 | Base de dados: criar BD com a E3 + `docs/E4/alteracoes-bd.sql` (id_empresa NULL, parque sem empresa, tabela `recuperacao`, palavras-passe de teste reais com `password_hash`); `config.php` (BD, Brevo, endereço do site) | ✅ (as alterações estão em `docs/E4/alteracoes-bd.sql`, que o Docker corre depois da E3) |
 | 4 | Ligar conta do condutor à BD: criar conta, login, sair, recuperar palavra-passe (email pelo Brevo + `nova-passe.php`) | ✅ (também o recuperar do admin; sem chave do Brevo no `config.php` aparece o botão "Abrir o link (demonstração)") |
 | 5 | Ligar início + perfil: parques reais, lotação real, "Cheio", regra do código da empresa | ✅ (o menu abre no parque da empresa do condutor ou num sem empresa; `?estado=cheio` e `?estado=codigo` deixaram de existir, vêm dos dados reais) |
-| 6 | Pedir entrada: senha + QR verdadeiros, contador, expiração | ⏳ |
+| 6 | Pedir entrada: senha + QR verdadeiros, contador, expiração | ✅ (validade 5 min em `VALIDADE_SENHA`; recarregar mostra a mesma senha; expirada → "Tentar de novo" gera outra) |
 | 7 | Cancela: `/cancela.php` + botão atalho; valida senha, dá a 1.ª vaga livre, regista entrada/saída | ⏳ |
 | 8 | Ligar Minha vaga + saída: confirmar, estacionei noutra, pedir outra vaga (com motivo e descrição no aviso, ver "Decisões"), libertar vaga | ⏳ |
 | 9 | Ligar administrador: login, recuperar palavra-passe, painel, gerir vagas, entradas e saídas, código, perfil | ⏳ |
@@ -127,6 +128,6 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 
 ## Pendentes
 - README da E3: nomes dos ficheiros não batem com os reais e falta a versão do MySQL.
-- Validade da senha: âmbito diz 15 min, Figma mostra 5 min — decidir.
+- Validade da senha: decidido 5 min (como o Figma).
 - O âmbito fala de "administrador da app"; a BD só tem `condutor` e `administrador` (preparar parques direto na BD).
 - As palavras-passe dos dados da E3 são hashes falsos: resolvido em `docs/E4/alteracoes-bd.sql` (todas `teste123`), sem mexer na E3.
