@@ -21,30 +21,30 @@ function id_condutor($ligacao, $id_utilizador, $id_parque)
     return mysqli_insert_id($ligacao);
 }
 
-// última senha de entrada por usar (válida ou não)
+// última senha de entrada (usada ou não)
 function ultima_senha_entrada($ligacao, $id_condutor)
 {
     $comando = mysqli_prepare($ligacao,
-        "SELECT codigo, TIMESTAMPDIFF(SECOND, criada_em, NOW()) AS passados
-         FROM senha WHERE id_condutor = ? AND tipo = 'entrada' AND usada_em IS NULL
-         ORDER BY criada_em DESC, id_senha DESC LIMIT 1");
+        "SELECT codigo, usada_em, TIMESTAMPDIFF(SECOND, criada_em, NOW()) AS passados
+         FROM senha WHERE id_condutor = ? AND tipo = 'entrada'
+         ORDER BY id_senha DESC LIMIT 1");
     mysqli_stmt_bind_param($comando, 'i', $id_condutor);
     mysqli_stmt_execute($comando);
     return mysqli_fetch_assoc(mysqli_stmt_get_result($comando));
 }
 
-// true se a última senha já passou do tempo
+// true se a última senha ficou por usar e passou do tempo
 function senha_expirada($ligacao, $id_condutor)
 {
     $ultima = ultima_senha_entrada($ligacao, $id_condutor);
-    return $ultima && $ultima['passados'] >= VALIDADE_SENHA;
+    return $ultima && $ultima['usada_em'] === null && $ultima['passados'] >= VALIDADE_SENHA;
 }
 
 // devolve a senha válida ou cria uma nova
 function senha_entrada($ligacao, $id_condutor, $id_parque)
 {
     $ultima = ultima_senha_entrada($ligacao, $id_condutor);
-    if ($ultima && $ultima['passados'] < VALIDADE_SENHA) {
+    if ($ultima && $ultima['usada_em'] === null && $ultima['passados'] < VALIDADE_SENHA) {
         return ['codigo' => $ultima['codigo'], 'segundos' => VALIDADE_SENHA - (int) $ultima['passados']];
     }
 
