@@ -19,16 +19,6 @@ $pisos = count(array_unique(array_column($vagas, 'piso')));
 $texto_pisos = $pisos === 1 ? 'Em 1 piso' : 'Em ' . $pisos . ' pisos';
 $obstruidas = $parque ? vagas_obstruidas($ligacao, $parque['id_estacionamento']) : 0;
 
-// hora de entrada: só a hora se foi hoje
-function hora_entrada($data)
-{
-    if ($data === null) {
-        return '—';
-    }
-    $quando = strtotime($data);
-    return date('Y-m-d', $quando) === date('Y-m-d') ? date('H:i', $quando) : date('d/m H:i', $quando);
-}
-
 include __DIR__ . '/../includes/cabecalho.php';
 ?>
 <div class="ecra-admin">

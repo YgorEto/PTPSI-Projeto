@@ -737,6 +737,8 @@ body {
     font-size: 17px;
     margin-bottom: 0;
 }
+.icone-pedido { color: var(--amarelo-escuro); margin-left: 6px; }
+.pedido .icone-pedido { margin-left: 0; }
 
 /* código da empresa */
 .codigo-atual {
