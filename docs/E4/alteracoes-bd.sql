@@ -21,6 +21,14 @@ INSERT INTO vaga (id_estacionamento, numero, piso, estado) VALUES
 (@parque, '1', 0, 'livre'), (@parque, '2', 0, 'ocupada'), (@parque, '3', 0, 'livre'),
 (@parque, '4', 0, 'livre'), (@parque, '5', 0, 'livre'),   (@parque, '6', 0, 'livre');
 
+-- Mais vagas no Cartaxo para chegar às 20 (como no Figma)
+INSERT INTO vaga (id_estacionamento, numero, piso, estado) VALUES
+(@parque, '7', 0, 'livre'),  (@parque, '8', 0, 'livre'),  (@parque, '9', 0, 'livre'),
+(@parque, '10', 0, 'livre'), (@parque, '11', 0, 'livre'), (@parque, '12', 0, 'livre'),
+(@parque, '13', 0, 'livre'), (@parque, '14', 0, 'livre'), (@parque, '15', 0, 'livre'),
+(@parque, '16', 0, 'livre'), (@parque, '17', 0, 'livre'), (@parque, '18', 0, 'livre'),
+(@parque, '19', 0, 'livre'), (@parque, '20', 0, 'livre');
+
 -- Recuperar palavra-passe: guarda o código cifrado (SHA-256), vale 1 hora e só serve uma vez
 CREATE TABLE recuperacao (
     id_recuperacao INT AUTO_INCREMENT,

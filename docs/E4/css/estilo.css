@@ -376,6 +376,11 @@ body {
     margin: 10px 0 0;
 }
 .vaga-confirmada i { margin-right: 6px; }
+.pedido-vaga fieldset { border: none; padding: 0; }
+.pedido-vaga .form-check { margin-bottom: 6px; }
+.pedido-vaga .form-check-input:checked { background-color: var(--azul); border-color: var(--azul); }
+.pedido-vaga textarea { resize: none; }
+.erro-pedido { color: var(--vermelho); font-weight: 700; }
 
 /* grelha para escolher vaga */
 .legenda-vagas {
@@ -396,6 +401,11 @@ body {
 .legenda-vagas .quadrado.ocupado {
     background-color: #D6DCE8;
     border-color: #D6DCE8;
+}
+.piso-vagas {
+    font-weight: 700;
+    color: var(--azul);
+    margin: 14px 0 8px;
 }
 .grelha-vagas {
     display: grid;

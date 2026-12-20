@@ -3,11 +3,18 @@
 require __DIR__ . '/../includes/sessao.php';
 require __DIR__ . '/../includes/ligacao.php';
 require_once __DIR__ . '/../includes/cancela.php';
+require_once __DIR__ . '/../includes/estadia.php';
 exigir_perfil('condutor');
 
 $titulo = 'rapidSpot · A tua entrada';
 $pagina = 'entrada';
 $id_utilizador = $_SESSION['id_utilizador'];
+
+// já está estacionado: não pede outra entrada
+if (estadia_atual($ligacao, $id_utilizador)) {
+    header('Location: /condutor/vaga.php');
+    exit;
+}
 $id_parque = (int) ($_GET['parque'] ?? 0);
 
 // o parque tem de existir

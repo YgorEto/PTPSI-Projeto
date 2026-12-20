@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (textoVaga) {
         document.querySelectorAll('.grelha-vagas input').forEach(function (vaga) {
             vaga.addEventListener('change', function () {
-                textoVaga.textContent = 'Vaga ' + vaga.value + ' selecionada';
+                textoVaga.textContent = 'Vaga ' + vaga.dataset.numero + ' selecionada';
             });
         });
     }

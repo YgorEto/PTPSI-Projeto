@@ -1,8 +1,19 @@
 <?php
 // Depois de a cancela ler a senha de saída
+require __DIR__ . '/../includes/sessao.php';
+require __DIR__ . '/../includes/ligacao.php';
+require_once __DIR__ . '/../includes/estadia.php';
+exigir_perfil('condutor');
+
 $titulo = 'rapidSpot · Até à próxima';
 $pagina = 'saida';
-$parque = 'Parque do Oriente';
+
+$saida = ultima_saida($ligacao, $_SESSION['id_utilizador']);
+if (!$saida) {
+    header('Location: /condutor/inicio.php');
+    exit;
+}
+$parque = $saida['parque'];
 include __DIR__ . '/../includes/cabecalho.php';
 ?>
 <div class="ecra-condutor">
