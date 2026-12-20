@@ -601,6 +601,17 @@ body {
 }
 
 /* cartões do painel */
+.aviso-obstruidas {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #FFF6DD;
+    border: 1px solid var(--amarelo);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-weight: 700;
+}
+.aviso-obstruidas i { color: var(--amarelo-escuro); font-size: 20px; }
 .estatistica { display: flex; justify-content: space-between; align-items: center; }
 .estatistica .numero {
     font-size: 28px;
