@@ -10,7 +10,8 @@ Lê isto no início de cada conversa. Quando uma etapa ou ecrã for validado, at
 - **2026-12-16 (tarde):** etapa 5 acabada: início com parques e lotação reais, "Cheio", pedido do código (o código certo fica no perfil, `utilizador.id_empresa`); perfil grava nome, email e código da empresa.
 - **2026-12-17:** etapa 6 acabada: `entrada.php?parque=id` com senha real (6 algarismos, válida 5 min, `includes/senha.php`), QR verdadeiro (`js/qrcode.min.js`), contador e expiração; a linha de `condutor` é criada na primeira entrada.
 - **2026-12-17 (tarde):** etapa 7 acabada: `/cancela.php` (sem login, escolhe-se o parque) e botão "Ler na cancela (demonstração)" no ecrã do QR, os dois com `ler_senha()` (`includes/cancela.php`): dá a 1.ª vaga livre (grava `senha.id_vaga` e `usada_em`), na saída liberta a vaga.
-- **Próximo: etapa 8 (Minha vaga + saída):** `vaga.php` com a vaga real, confirmar, estacionei noutra, pedir outra vaga com motivo, senha de saída.
+- **2026-12-20:** Docker instalado no PC do Ygor. Etapa 8 acabada: funções em `includes/estadia.php` (estacionamento em curso, troca de vaga, pedidos, última saída); `vaga.php` com a vaga real e o aviso "Pedir outra vaga" com motivo e descrição; grelha real separada por piso (`escolher-vaga.php`, `vaga-ocupada.php`); vaga obstruída fica ocupada (só uma por estacionamento); `saida.php` com senha de saída real (não expira) e QR; `saida-concluida.php` com o parque real; `entrada.php` manda para a Minha vaga quem já está estacionado. O Parque Municipal do Cartaxo passou a ter 20 vagas (`alteracoes-bd.sql`): quem já tinha a BD tem de a recriar (`docker compose down -v` e `docker compose up -d`) para as ter.
+- **Próximo: etapa 9 (administrador):** login, painel com o aviso de vagas obstruídas, gerir vagas (libertar as obstruídas), entradas e saídas, código, perfil.
 
 ## O projeto
 - Cadeira PTPSI (IPSantarém). Equipa: Ygor Eto e Lucas Santos.
@@ -51,6 +52,8 @@ Com **Docker** (já não se usa o XAMPP):
 - A linha da tabela `condutor` é criada sozinha na primeira entrada num parque.
 - Cancela simulada: página `/cancela.php` (escrever a senha → "abre"/"não abre" com motivo) **e** botão atalho no ecrã do QR que faz a mesma validação.
 - **Pedir outra vaga com motivo** (não está no Figma, mas a tabela `pedido_outra_vaga` da E3 pede-o): o aviso "Pedir outra vaga" do `vaga.php` ganha o "Motivo" em rádio (A vaga está ocupada ou obstruída / O meu veículo não cabe / Outro = `ocupada_ou_obstruida`, `veiculo_nao_cabe`, `outro`) e "Descrição (opcional)" (até 255 caracteres). "Pedir nova vaga" grava o pedido com estado `por_analisar` e segue para a grelha `vaga-ocupada.php`. Visual e gravação feitos juntos na etapa 8; mostrar os pedidos ao admin decide-se na etapa 9.
+- **Vaga obstruída fica presa** (decidido na etapa 8): ao trocar de vaga depois de "Pedir outra vaga", a vaga antiga fica `ocupada` se o motivo for `ocupada_ou_obstruida` e `livre` nos outros motivos. **Só uma por estacionamento:** se o mesmo condutor marcar outra como obstruída, essa fica livre (o pedido grava-se na mesma). Evita que um condutor vá bloqueando vagas uma a uma.
+- **Aviso ao admin (etapa 9):** com **mais de 2 vagas obstruídas** no parque (3 ou mais vagas com pedido `ocupada_ou_obstruida` em `por_analisar`), o painel do admin mostra um aviso para as verificar; desaparece quando as analisa ou liberta.
 
 ## Etapas
 Estados: ✅ feita · 🔄 em curso · ⏳ por fazer
@@ -65,8 +68,8 @@ Estados: ✅ feita · 🔄 em curso · ⏳ por fazer
 | 5 | Ligar início + perfil: parques reais, lotação real, "Cheio", regra do código da empresa | ✅ (o menu abre no parque da empresa do condutor ou num sem empresa; `?estado=cheio` e `?estado=codigo` deixaram de existir, vêm dos dados reais) |
 | 6 | Pedir entrada: senha + QR verdadeiros, contador, expiração | ✅ (validade 5 min em `VALIDADE_SENHA`; recarregar mostra a mesma senha; expirada → "Tentar de novo" gera outra) |
 | 7 | Cancela: `/cancela.php` + botão atalho; valida senha, dá a 1.ª vaga livre, regista entrada/saída | ✅ (motivos: não existe, já usada, expirada, parque cheio; a saída já é validada, as senhas de saída nascem na etapa 8) |
-| 8 | Ligar Minha vaga + saída: confirmar, estacionei noutra, pedir outra vaga (com motivo e descrição no aviso, ver "Decisões"), libertar vaga | ⏳ |
-| 9 | Ligar administrador: login, recuperar palavra-passe, painel, gerir vagas, entradas e saídas, código, perfil | ⏳ |
+| 8 | Ligar Minha vaga + saída: confirmar, estacionei noutra, pedir outra vaga (com motivo e descrição no aviso, ver "Decisões"), libertar vaga | ✅ ("Estacionei na vaga" continua `?estado=confirmada`, sem gravar, porque a E3 não tem coluna; a senha de saída não expira e acompanha a troca de vaga; códigos de entrada e saída não se repetem no parque enquanto estão por usar) |
+| 9 | Ligar administrador: login, recuperar palavra-passe, painel (com o aviso de mais de 2 vagas obstruídas, ver "Decisões"), gerir vagas, entradas e saídas, código, perfil | ⏳ |
 | 10 | Testes finais telemóvel/PC, revisão, README | ⏳ |
 | 11 | Publicar online no **Railway** (site pelo `docker/Dockerfile` + MySQL do Railway; o Dockerfile tem de copiar `docs/E4` e usar a porta `PORT`; importar a E3 e `docs/E4/alteracoes-bd.sql`; confirmar os limites do plano gratuito e que o Brevo envia de lá) | ⏳ |
 

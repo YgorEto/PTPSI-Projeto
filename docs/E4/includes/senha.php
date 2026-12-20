@@ -1,5 +1,5 @@
 <?php
-// Senhas de entrada (e mais tarde de saída)
+// Senhas de entrada e de saída
 
 // segundos que a senha vale
 const VALIDADE_SENHA = 300;
@@ -48,11 +48,21 @@ function senha_entrada($ligacao, $id_condutor, $id_parque)
         return ['codigo' => $ultima['codigo'], 'segundos' => VALIDADE_SENHA - (int) $ultima['passados']];
     }
 
-    // 6 algarismos que ninguém tenha válidos neste parque
+    $codigo = codigo_livre($ligacao, $id_parque);
+    $comando = mysqli_prepare($ligacao, "INSERT INTO senha (id_condutor, codigo, tipo, criada_em) VALUES (?, ?, 'entrada', NOW())");
+    mysqli_stmt_bind_param($comando, 'is', $id_condutor, $codigo);
+    mysqli_stmt_execute($comando);
+
+    return ['codigo' => $codigo, 'segundos' => VALIDADE_SENHA];
+}
+
+// 6 algarismos que ninguém tenha por usar neste parque (entradas válidas e saídas)
+function codigo_livre($ligacao, $id_parque)
+{
     $comando = mysqli_prepare($ligacao,
         "SELECT 1 FROM senha s JOIN condutor c ON c.id_condutor = s.id_condutor
-         WHERE c.id_estacionamento = ? AND s.codigo = ? AND s.tipo = 'entrada'
-         AND s.usada_em IS NULL AND s.criada_em > NOW() - INTERVAL ? SECOND");
+         WHERE c.id_estacionamento = ? AND s.codigo = ? AND s.usada_em IS NULL
+         AND (s.tipo = 'saida' OR s.criada_em > NOW() - INTERVAL ? SECOND)");
     $validade = VALIDADE_SENHA;
     do {
         $codigo = sprintf('%06d', random_int(0, 999999));
@@ -60,10 +70,26 @@ function senha_entrada($ligacao, $id_condutor, $id_parque)
         mysqli_stmt_execute($comando);
         $repetida = mysqli_fetch_assoc(mysqli_stmt_get_result($comando));
     } while ($repetida);
+    return $codigo;
+}
 
-    $comando = mysqli_prepare($ligacao, "INSERT INTO senha (id_condutor, codigo, tipo, criada_em) VALUES (?, ?, 'entrada', NOW())");
-    mysqli_stmt_bind_param($comando, 'is', $id_condutor, $codigo);
+// senha de saída desta estadia (a mesma até ser lida; não expira)
+function senha_saida($ligacao, $estadia)
+{
+    $comando = mysqli_prepare($ligacao,
+        "SELECT codigo FROM senha WHERE id_condutor = ? AND tipo = 'saida' AND usada_em IS NULL AND id_senha > ?
+         ORDER BY id_senha DESC LIMIT 1");
+    mysqli_stmt_bind_param($comando, 'ii', $estadia['id_condutor'], $estadia['id_senha']);
     mysqli_stmt_execute($comando);
+    $linha = mysqli_fetch_assoc(mysqli_stmt_get_result($comando));
+    if ($linha) {
+        return $linha['codigo'];
+    }
 
-    return ['codigo' => $codigo, 'segundos' => VALIDADE_SENHA];
+    $codigo = codigo_livre($ligacao, $estadia['id_parque']);
+    $comando = mysqli_prepare($ligacao,
+        "INSERT INTO senha (id_condutor, id_vaga, codigo, tipo, criada_em) VALUES (?, ?, ?, 'saida', NOW())");
+    mysqli_stmt_bind_param($comando, 'iis', $estadia['id_condutor'], $estadia['id_vaga'], $codigo);
+    mysqli_stmt_execute($comando);
+    return $codigo;
 }

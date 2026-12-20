@@ -1,15 +1,31 @@
 <?php
-// O condutor diz em que vaga estacionou (dados de teste por agora)
+// O condutor diz em que vaga estacionou
+require __DIR__ . '/../includes/sessao.php';
+require __DIR__ . '/../includes/ligacao.php';
+require_once __DIR__ . '/../includes/estadia.php';
+exigir_perfil('condutor');
+
 $titulo = 'rapidSpot · Escolher outra vaga';
 $pagina = 'vaga';
 
-$vaga_atribuida = 12;
-$vaga_escolhida = 14;
-$ocupadas = [1, 3, 5, 7, 9, 11, 16, 20];
-$vagas = [];
-for ($i = 1; $i <= 20; $i++) {
-    $vagas[$i] = in_array($i, $ocupadas) ? 'ocupada' : 'livre';
+$estadia = estadia_atual($ligacao, $_SESSION['id_utilizador']);
+if (!$estadia) {
+    header('Location: /condutor/inicio.php');
+    exit;
 }
+
+$indisponivel = false;
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (trocar_vaga($ligacao, $estadia, (int) ($_POST['vaga'] ?? 0), false)) {
+        header('Location: /condutor/vaga.php?estado=confirmada');
+        exit;
+    }
+    $indisponivel = true;
+}
+
+$vagas = vagas_parque($ligacao, $estadia['id_parque']);
+$id_vaga_atribuida = $estadia['id_vaga'];
+$vaga_atribuida = $estadia['numero'];
 
 include __DIR__ . '/../includes/cabecalho.php';
 ?>
@@ -22,12 +38,12 @@ include __DIR__ . '/../includes/cabecalho.php';
         <h1 class="titulo">Escolher outra vaga</h1>
         <p class="subtitulo">Seleciona a vaga onde estacionaste.</p>
 
-        <form method="post" action="vaga.php?estado=confirmada">
+        <form method="post" action="escolher-vaga.php">
             <?php include __DIR__ . '/../includes/grelha-vagas.php'; ?>
 
             <p class="linha-check">
                 <i class="bi bi-check-circle" aria-hidden="true"></i>
-                <span id="vaga-selecionada">Vaga <?= $vaga_escolhida ?> selecionada</span>
+                <span id="vaga-selecionada">Escolhe uma vaga livre</span>
             </p>
 
             <button type="submit" class="btn btn-rapidspot w-100">Confirmar</button>
@@ -39,4 +55,9 @@ include __DIR__ . '/../includes/cabecalho.php';
 
     </main>
 </div>
-<?php include __DIR__ . '/../includes/rodape.php'; ?>
+<?php
+if ($indisponivel) {
+    aviso('vaga-indisponivel', 'erro', 'Vaga indisponível', 'Essa vaga já não está livre. Escolhe outra.',
+        '<button type="button" class="btn btn-rapidspot w-100" data-bs-dismiss="modal">OK</button>', '', true);
+}
+include __DIR__ . '/../includes/rodape.php';
