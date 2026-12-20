@@ -2,6 +2,7 @@
 // Início das páginas do admin: sessão, ligação e o parque de quem entrou
 require_once __DIR__ . '/sessao.php';
 require_once __DIR__ . '/ligacao.php';
+require_once __DIR__ . '/componentes.php';
 exigir_perfil('administrador');
 
 $id_admin = $_SESSION['id_utilizador'];
@@ -152,4 +153,28 @@ function hora_entrada($data)
     }
     $quando = strtotime($data);
     return date('Y-m-d', $quando) === date('Y-m-d') ? date('H:i', $quando) : date('d/m H:i', $quando);
+}
+
+// entradas e saídas lidas na cancela num dia (uma página de cada vez)
+function movimentos($ligacao, $id_parque, $data, $tipo, $pagina, $por_pagina)
+{
+    $filtro = "FROM senha s
+               JOIN condutor c ON c.id_condutor = s.id_condutor
+               JOIN utilizador u ON u.id_utilizador = c.id_utilizador
+               LEFT JOIN vaga v ON v.id_vaga = s.id_vaga
+               WHERE c.id_estacionamento = ? AND s.usada_em >= ? AND s.usada_em < ? + INTERVAL 1 DAY
+               AND (? = 'todos' OR s.tipo = ?)";
+
+    $comando = mysqli_prepare($ligacao, "SELECT COUNT(*) AS total $filtro");
+    mysqli_stmt_bind_param($comando, 'issss', $id_parque, $data, $data, $tipo, $tipo);
+    mysqli_stmt_execute($comando);
+    $total = (int) mysqli_fetch_assoc(mysqli_stmt_get_result($comando))['total'];
+
+    $inicio = ($pagina - 1) * $por_pagina;
+    $comando = mysqli_prepare($ligacao,
+        "SELECT s.usada_em, s.tipo, v.numero, v.piso, u.nome AS condutor $filtro
+         ORDER BY s.usada_em DESC, s.id_senha DESC LIMIT ? OFFSET ?");
+    mysqli_stmt_bind_param($comando, 'issssii', $id_parque, $data, $data, $tipo, $tipo, $por_pagina, $inicio);
+    mysqli_stmt_execute($comando);
+    return ['linhas' => mysqli_fetch_all(mysqli_stmt_get_result($comando), MYSQLI_ASSOC), 'total' => $total];
 }

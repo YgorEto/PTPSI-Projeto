@@ -1,11 +1,14 @@
 <?php
 // Editar perfil do admin (nome, email e palavra-passe)
+require __DIR__ . '/../includes/admin.php';
+
 $titulo = 'rapidSpot · Editar perfil';
 $pagina = 'perfil';
-$admin_nome = 'Mariana Costa';
-$admin_email = 'mariana.costa@parqueboavista.pt';
-$parque_nome = 'Parque da Boavista';
-$parque_cidade = 'Porto · Piso 0';
+
+$comando = mysqli_prepare($ligacao, 'SELECT email FROM utilizador WHERE id_utilizador = ?');
+mysqli_stmt_bind_param($comando, 'i', $id_admin);
+mysqli_stmt_execute($comando);
+$admin_email = mysqli_fetch_assoc(mysqli_stmt_get_result($comando))['email'];
 
 $erros = [];
 $guardado = false;
@@ -15,22 +18,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
     $passe = $_POST['palavra_passe'] ?? '';
 
-    if ($nome === '') {
+    if ($nome === '' || mb_strlen($nome) > 100) {
         $erros['nome'] = 'Introduza o seu nome.';
     }
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 100) {
         $erros['email'] = 'Introduza um email válido.';
+    } else {
+        $comando = mysqli_prepare($ligacao, 'SELECT 1 FROM utilizador WHERE email = ? AND id_utilizador <> ?');
+        mysqli_stmt_bind_param($comando, 'si', $email, $id_admin);
+        mysqli_stmt_execute($comando);
+        if (mysqli_fetch_assoc(mysqli_stmt_get_result($comando))) {
+            $erros['email'] = 'Esse email já está a ser usado.';
+        }
     }
     // a palavra-passe só muda se escrever uma nova
     if ($passe !== '' && strlen($passe) < 8) {
         $erros['palavra_passe'] = 'A palavra-passe tem de ter pelo menos 8 caracteres.';
     }
 
-    $admin_email = $email;
-    if ($nome !== '') {
+    if (!$erros) {
+        $comando = mysqli_prepare($ligacao, 'UPDATE utilizador SET nome = ?, email = ? WHERE id_utilizador = ?');
+        mysqli_stmt_bind_param($comando, 'ssi', $nome, $email, $id_admin);
+        mysqli_stmt_execute($comando);
+        if ($passe !== '') {
+            $hash = password_hash($passe, PASSWORD_DEFAULT);
+            $comando = mysqli_prepare($ligacao, 'UPDATE utilizador SET palavra_passe = ? WHERE id_utilizador = ?');
+            mysqli_stmt_bind_param($comando, 'si', $hash, $id_admin);
+            mysqli_stmt_execute($comando);
+        }
+        // a barra já mostra o nome novo
+        $_SESSION['nome'] = $nome;
         $admin_nome = $nome;
+        $admin_email = $email;
+        $guardado = true;
     }
-    $guardado = empty($erros);
 }
 
 include __DIR__ . '/../includes/cabecalho.php';
@@ -66,7 +87,7 @@ include __DIR__ . '/../includes/cabecalho.php';
                             <label class="rotulo" for="email">Email</label>
                             <div class="campo-caixa">
                                 <input class="form-control" type="email" id="email" name="email"
-                                       value="<?= htmlspecialchars($admin_email) ?>" autocomplete="email" required>
+                                       value="<?= htmlspecialchars($_POST['email'] ?? $admin_email) ?>" autocomplete="email" required>
                                 <i class="bi bi-envelope icone-campo" aria-hidden="true"></i>
                             </div>
                             <?php if (isset($erros['email'])): ?>
@@ -112,8 +133,12 @@ include __DIR__ . '/../includes/cabecalho.php';
 
                     <hr class="separador-admin">
 
-                    <p class="fw-bold texto-azul mb-1">Parque da Boavista</p>
-                    <p class="texto-cinza small">Avenida da Boavista, Porto</p>
+                    <?php if ($parque): ?>
+                        <p class="fw-bold texto-azul mb-1"><?= htmlspecialchars($parque_nome) ?></p>
+                        <p class="texto-cinza small"><?= htmlspecialchars($parque['morada']) ?>, <?= htmlspecialchars($parque_cidade) ?></p>
+                    <?php else: ?>
+                        <p class="texto-cinza small">Ainda não tem um estacionamento atribuído.</p>
+                    <?php endif; ?>
                     <p class="texto-cinza small mb-0">O seu perfil permite gerir vagas, consultar movimentos e atualizar o código da empresa.</p>
                 </div>
             </div>
