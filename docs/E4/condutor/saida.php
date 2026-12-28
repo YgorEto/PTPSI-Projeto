@@ -2,7 +2,7 @@
 // QR e senha para sair do parque
 require __DIR__ . '/../includes/sessao.php';
 require __DIR__ . '/../includes/ligacao.php';
-require_once __DIR__ . '/../includes/cancela.php';
+require_once __DIR__ . '/../includes/senha.php';
 require_once __DIR__ . '/../includes/estadia.php';
 exigir_perfil('condutor');
 
@@ -18,17 +18,6 @@ if (!$estadia) {
 }
 
 $codigo = senha_saida($ligacao, $estadia);
-
-// atalho: faz de conta que a cancela leu o QR
-$motivo = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $lido = ler_senha($ligacao, $estadia['id_parque'], $codigo);
-    if ($lido['abre']) {
-        header('Location: /condutor/saida-concluida.php');
-        exit;
-    }
-    $motivo = $lido['motivo'];
-}
 
 $nome = explode(' ', trim($_SESSION['nome']))[0];
 $parque = $estadia['parque'];
@@ -54,18 +43,8 @@ include __DIR__ . '/../includes/cabecalho.php';
 
         <p class="texto-cinza text-center">A saída fica concluída após a leitura na cancela.</p>
 
-        <a class="btn btn-rapidspot w-100 mb-3" href="vaga.php">Voltar</a>
-
-        <form method="post" action="saida.php">
-            <button type="submit" class="btn btn-secundario w-100">Ler na cancela (demonstração)</button>
-        </form>
-
+        <a class="btn btn-rapidspot w-100" href="vaga.php">Voltar</a>
     </main>
 </div>
 <script src="/js/qrcode.min.js?v=<?= filemtime(__DIR__ . '/../js/qrcode.min.js') ?>"></script>
-<?php
-if ($motivo !== '') {
-    aviso('nao-abre', 'erro', 'Não abre', $motivo,
-        '<button type="button" class="btn btn-rapidspot w-100" data-bs-dismiss="modal">OK</button>', '', true);
-}
-include __DIR__ . '/../includes/rodape.php';
+<?php include __DIR__ . '/../includes/rodape.php';

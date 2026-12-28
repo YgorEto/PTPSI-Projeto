@@ -15,7 +15,8 @@ Lê isto no início de cada conversa. Quando uma etapa ou ecrã for validado, at
 - **9b feita:** `admin/vagas.php` real: escolher a vaga na tabela (`?vaga=id`) abre o cartão; cada ação grava logo e mostra o aviso (sem "Guardar alterações"); acrescentar escolhendo o piso (número mais baixo que falta); **tirar só vagas livres que nunca foram usadas** (as senhas e os pedidos apontam para a vaga e o MySQL não deixa apagar); ícone ⚠ nas vagas com pedido por analisar, com motivo, descrição e quem pediu no cartão; "Libertar vaga" (ocupada sem condutor; marca os pedidos como analisados) e "Marcar como analisado".
 - **9c feita (etapa 9 acabada):** `admin/movimentos.php` com as entradas e saídas reais (`senha.usada_em`), colunas Data, Hora, Tipo, Vaga (com piso) e Condutor, filtros de dia e tipo, 10 por página com Anterior/Seguinte; `admin/codigo.php` lê e grava `empresa.codigo` (único, 6–16 letras maiúsculas ou algarismos) e a data; parque sem empresa mostra "Estacionamento aberto a todos", sem formulário; `admin/perfil.php` grava nome, email (único) e palavra-passe só se preenchida, e o nome novo passa logo para a barra.
 - **2026-12-28:** etapa 10 começada. Testes: percurso completo do condutor e do admin sem erros e capturas de todos os ecrãs (condutor a 390px sem deslocamento horizontal). Corrigido: início só com o primeiro nome, plural "1 ocupada", "Ver a minha vaga" no início quando já está estacionado, exemplos dos campos sem os nomes do Figma, perfil do admin sem empresa não fala do código.
-- **Próximo:** teste no telemóvel a sério (mesma rede, `http://IP-do-PC:8080`), depois revisão e README.
+- **2026-12-28 (tarde):** teste no telemóvel: o ecrã do QR passa sozinho para a vaga / "Até à próxima" quando a cancela lê a senha (`condutor/estado.php`, o JS pergunta de 3 em 3 s); login e páginas do admin adaptados ao telemóvel (menu ☰, tabelas deslizam). Revisão: `index.php` manda para o login, cookie da sessão `HttpOnly` + `SameSite=Lax`, tirado o QR de demonstração; **tirados os botões "Ler na cancela (demonstração)"**: a cancela só abre pela `/cancela.php` (noutro aparelho ou separador). README da raiz reescrito e README da E3 corrigido.
+- **Próximo:** etapa 11 (Railway). Lá: desligar `display_errors`.
 
 ## O projeto
 - Cadeira PTPSI (IPSantarém). Equipa: Ygor Eto e Lucas Santos.
@@ -55,7 +56,7 @@ Com **Docker** (já não se usa o XAMPP):
 - 2 tipos de parque: **de empresa** (só gera QR quem tem o código dessa empresa no perfil) e **sem empresa** (qualquer condutor gera QR). O condutor pode ter ou não código.
 - Alterações à BD (num ficheiro à parte em `docs/E4/`, sem mexer nos ficheiros da E3): `estacionamento.id_empresa` passa a aceitar NULL (NULL = parque sem empresa) e tabela nova `recuperacao` (recuperar palavra-passe).
 - A linha da tabela `condutor` é criada sozinha na primeira entrada num parque.
-- Cancela simulada: página `/cancela.php` (escrever a senha → "abre"/"não abre" com motivo) **e** botão atalho no ecrã do QR que faz a mesma validação.
+- Cancela simulada: página `/cancela.php` (escrever a senha → "abre"/"não abre" com motivo). O botão atalho no ecrã do QR foi tirado na etapa 10: o ecrã do QR muda sozinho quando a cancela lê a senha.
 - **Pedir outra vaga com motivo** (não está no Figma, mas a tabela `pedido_outra_vaga` da E3 pede-o): o aviso "Pedir outra vaga" do `vaga.php` ganha o "Motivo" em rádio (A vaga está ocupada ou obstruída / O meu veículo não cabe / Outro = `ocupada_ou_obstruida`, `veiculo_nao_cabe`, `outro`) e "Descrição (opcional)" (até 255 caracteres). "Pedir nova vaga" grava o pedido com estado `por_analisar` e segue para a grelha `vaga-ocupada.php`. Visual e gravação feitos juntos na etapa 8; mostrar os pedidos ao admin decide-se na etapa 9.
 - **Vaga obstruída fica presa** (decidido na etapa 8): ao trocar de vaga depois de "Pedir outra vaga", a vaga antiga fica `ocupada` se o motivo for `ocupada_ou_obstruida` e `livre` nos outros motivos. **Só uma por estacionamento:** se o mesmo condutor marcar outra como obstruída, essa fica livre (o pedido grava-se na mesma). Evita que um condutor vá bloqueando vagas uma a uma.
 - **Aviso ao admin (etapa 9):** com **mais de 2 vagas obstruídas** no parque (3 ou mais vagas ainda `ocupada` com pedido `ocupada_ou_obstruida` em `por_analisar`; as que já estão livres não contam), o painel do admin mostra um aviso para as verificar; desaparece quando as liberta ou analisa. O ⚠ do Gerir vagas aparece em todas as vagas com pedidos por analisar, livres ou não.
@@ -75,7 +76,7 @@ Estados: ✅ feita · 🔄 em curso · ⏳ por fazer
 | 7 | Cancela: `/cancela.php` + botão atalho; valida senha, dá a 1.ª vaga livre, regista entrada/saída | ✅ (motivos: não existe, já usada, expirada, parque cheio; a saída já é validada, as senhas de saída nascem na etapa 8) |
 | 8 | Ligar Minha vaga + saída: confirmar, estacionei noutra, pedir outra vaga (com motivo e descrição no aviso, ver "Decisões"), libertar vaga | ✅ ("Estacionei na vaga" continua `?estado=confirmada`, sem gravar, porque a E3 não tem coluna; a senha de saída não expira e acompanha a troca de vaga; códigos de entrada e saída não se repetem no parque enquanto estão por usar) |
 | 9 | Ligar administrador: login, recuperar palavra-passe, painel (com o aviso de mais de 2 vagas obstruídas, ver "Decisões"), gerir vagas, entradas e saídas, código, perfil | ✅ (em 3 partes: 9a login + painel, 9b Gerir vagas + pedidos, 9c movimentos, código, perfil; todas as páginas do admin começam com `require includes/admin.php`) |
-| 10 | Testes finais telemóvel/PC, revisão, README | 🔄 |
+| 10 | Testes finais telemóvel/PC, revisão, README | ✅ |
 | 11 | Publicar online no **Railway** (site pelo `docker/Dockerfile` + MySQL do Railway; o Dockerfile tem de copiar `docs/E4` e usar a porta `PORT`; importar a E3 e `docs/E4/alteracoes-bd.sql`; confirmar os limites do plano gratuito e que o Brevo envia de lá) | ⏳ |
 
 ## Peças comuns (usar sempre, não repetir HTML/CSS)
@@ -136,7 +137,6 @@ Verificação de cada ecrã: `php -l` sem erros; a página abre sem avisos PHP e
 - **21 Nova palavra-passe do admin:** o mesmo, com o ecrã dividido do login do admin.
 
 ## Pendentes
-- README da E3: nomes dos ficheiros não batem com os reais e falta a versão do MySQL.
 - Validade da senha: decidido 5 min (como o Figma).
 - O âmbito fala de "administrador da app"; a BD só tem `condutor` e `administrador` (preparar parques direto na BD).
 - As palavras-passe dos dados da E3 são hashes falsos: resolvido em `docs/E4/alteracoes-bd.sql` (todas `teste123`), sem mexer na E3.

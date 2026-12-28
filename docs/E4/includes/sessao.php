@@ -1,5 +1,7 @@
 <?php
 // Inicia a sessão e protege as páginas internas.
+// cookie da sessão: o JS não o lê e outros sites não o enviam nos formulários
+session_set_cookie_params(['httponly' => true, 'samesite' => 'Lax']);
 session_start();
 
 // Só deixa continuar quem tem sessão iniciada com o perfil certo.

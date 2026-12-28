@@ -476,13 +476,6 @@ body {
     padding: 26px 22px 20px;
     margin-bottom: 18px;
 }
-.qr-demo {
-    font-size: 150px;
-    line-height: 1;
-    color: var(--azul);
-    display: block;
-    margin-bottom: 14px;
-}
 .cartao-qr hr {
     border-color: var(--borda);
     opacity: 1;

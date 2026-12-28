@@ -2,7 +2,7 @@
 // QR e senha para entrar no parque
 require __DIR__ . '/../includes/sessao.php';
 require __DIR__ . '/../includes/ligacao.php';
-require_once __DIR__ . '/../includes/cancela.php';
+require_once __DIR__ . '/../includes/senha.php';
 require_once __DIR__ . '/../includes/estadia.php';
 exigir_perfil('condutor');
 
@@ -46,16 +46,6 @@ if (!isset($_GET['nova']) && senha_expirada($ligacao, $id_condutor)) {
 
 $dados = senha_entrada($ligacao, $id_condutor, $id_parque);
 
-// atalho: faz de conta que a cancela leu o QR
-$motivo = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $lido = ler_senha($ligacao, $id_parque, $dados['codigo']);
-    if ($lido['abre']) {
-        header('Location: /condutor/vaga.php');
-        exit;
-    }
-    $motivo = $lido['motivo'];
-}
 $tipo_senha = 'entrada';
 $qr_texto = $dados['codigo'];
 $senha = substr($dados['codigo'], 0, 3) . ' ' . substr($dados['codigo'], 3);
@@ -82,18 +72,7 @@ include __DIR__ . '/../includes/cabecalho.php';
             <i class="bi bi-clock" aria-hidden="true"></i> Válido
             <span data-segundos="<?= $segundos ?>" data-expira="entrada-expirada.php?parque=<?= $id_parque ?>"><?= $tempo ?></span>
         </div>
-
-        <form method="post" action="entrada.php?parque=<?= $id_parque ?>">
-            <button type="submit" class="btn btn-rapidspot w-100">Ler na cancela (demonstração)</button>
-        </form>
-
     </main>
 </div>
 <script src="/js/qrcode.min.js?v=<?= filemtime(__DIR__ . '/../js/qrcode.min.js') ?>"></script>
-<?php
-if ($motivo !== '') {
-    aviso('nao-abre', 'erro', 'Não abre', $motivo,
-        '<button type="button" class="btn btn-rapidspot w-100" data-bs-dismiss="modal">OK</button>', '', true);
-}
-include __DIR__ . '/../includes/rodape.php';
-?>
+<?php include __DIR__ . '/../includes/rodape.php'; ?>
