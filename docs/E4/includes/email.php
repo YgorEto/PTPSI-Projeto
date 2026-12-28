@@ -21,11 +21,17 @@ function enviar_email($para, $assunto, $html)
     curl_setopt($pedido, CURLOPT_POSTFIELDS, json_encode($dados));
     curl_setopt($pedido, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($pedido, CURLOPT_TIMEOUT, 10);
-    curl_exec($pedido);
+    $resposta = curl_exec($pedido);
     $estado = curl_getinfo($pedido, CURLINFO_HTTP_CODE);
+    $erro_rede = curl_error($pedido);
     curl_close($pedido);
 
-    return $estado >= 200 && $estado < 300;
+    $correu_bem = $estado >= 200 && $estado < 300;
+    // se o Brevo recusar, o motivo fica nos registos do servidor (não aparece no site)
+    if (!$correu_bem) {
+        error_log('Brevo recusou o email (' . $estado . '): ' . ($erro_rede ?: $resposta));
+    }
+    return $correu_bem;
 }
 
 // Email com o link para definir a nova palavra-passe
