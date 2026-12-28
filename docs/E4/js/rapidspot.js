@@ -49,6 +49,21 @@ document.addEventListener('DOMContentLoaded', function () {
         var relogio = setInterval(atualizar, 1000);
     }
 
+    // ecrã do QR: de 3 em 3 segundos vê se a cancela já leu a senha
+    var espera = document.querySelector('[data-esperar]');
+    if (espera) {
+        setInterval(function () {
+            fetch('/condutor/estado.php', { cache: 'no-store' })
+                .then(function (resposta) { return resposta.text(); })
+                .then(function (estado) {
+                    if (estado.trim() === espera.dataset.esperar) {
+                        location.href = espera.dataset.ir;
+                    }
+                })
+                .catch(function () {}); // sem rede tenta outra vez na próxima
+        }, 3000);
+    }
+
     // abre os avisos que têm a classe aviso-abrir
     document.querySelectorAll('.aviso-abrir').forEach(function (aviso) {
         new bootstrap.Modal(aviso).show();

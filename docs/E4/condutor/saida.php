@@ -42,7 +42,8 @@ include __DIR__ . '/../includes/cabecalho.php';
 
     <?php include __DIR__ . '/../includes/barra-condutor.php'; ?>
 
-    <main class="conteudo-condutor">
+    <!-- quando a cancela ler a senha de saída a página passa sozinha para o fim -->
+    <main class="conteudo-condutor" data-esperar="fora" data-ir="saida-concluida.php">
 
         <h1 class="titulo">Boa viagem, <?= htmlspecialchars($nome) ?></h1>
         <p class="subtitulo mb-3">Apresenta o QR na cancela ou utiliza a senha de saída.</p>

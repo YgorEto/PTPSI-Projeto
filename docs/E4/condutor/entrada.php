@@ -68,7 +68,8 @@ include __DIR__ . '/../includes/cabecalho.php';
 
     <?php include __DIR__ . '/../includes/barra-condutor.php'; ?>
 
-    <main class="conteudo-condutor">
+    <!-- quando a cancela ler a senha (noutro aparelho) a página passa sozinha para a vaga -->
+    <main class="conteudo-condutor" data-esperar="dentro" data-ir="vaga.php">
 
         <h1 class="titulo">A tua entrada</h1>
         <p class="subtitulo mb-3">Apresenta o QR na cancela ou utiliza a senha de entrada.</p>

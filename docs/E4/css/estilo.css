@@ -705,6 +705,16 @@ body {
     color: var(--texto-cinza);
     margin-bottom: 8px;
 }
+/* telemóvel e tablet: o lado azul fica só uma faixa com o logo e o cartão vai para baixo */
+@media (max-width: 900px) {
+    .entrada-admin { grid-template-columns: 1fr; min-height: auto; }
+    .painel-marca { padding: 20px 22px; }
+    .painel-marca > div,
+    .painel-marca > .texto-marca { display: none; }
+    .lado-entrada { padding: 28px 18px; justify-content: flex-start; }
+    .cartao-entrada { padding: 24px 20px; }
+}
+
 /* no admin os campos são mais baixos */
 .cartao-admin .campo .form-control { height: 46px; font-size: 15px; }
 .cartao-admin .rotulo { font-size: 15px; }
