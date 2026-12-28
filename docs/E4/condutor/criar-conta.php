@@ -93,13 +93,13 @@ include __DIR__ . '/../includes/cabecalho.php';
             <div class="campo">
                 <label class="rotulo" for="nome">Nome</label>
                 <input class="form-control" type="text" id="nome" name="nome" maxlength="100" value="<?= htmlspecialchars($nome) ?>"
-                       placeholder="Ana Martins" autocomplete="name" required>
+                       placeholder="O teu nome" autocomplete="name" required>
             </div>
 
             <div class="campo">
                 <label class="rotulo" for="email">Email</label>
                 <input class="form-control" type="email" id="email" name="email" maxlength="100" value="<?= htmlspecialchars($email) ?>"
-                       placeholder="ana.martins@exemplo.pt" autocomplete="email" required>
+                       placeholder="o.teu.email@exemplo.pt" autocomplete="email" required>
             </div>
 
             <div class="campo">
@@ -116,7 +116,7 @@ include __DIR__ . '/../includes/cabecalho.php';
             <div class="campo">
                 <label class="rotulo" for="codigo_empresa">Código da empresa (opcional)</label>
                 <input class="form-control" type="text" id="codigo_empresa" name="codigo_empresa" value="<?= htmlspecialchars($codigo) ?>"
-                       placeholder="ORIENTE" maxlength="16" autocapitalize="characters">
+                       placeholder="CODIGO2026" maxlength="16" autocapitalize="characters">
             </div>
 
             <button type="submit" class="btn btn-rapidspot w-100 mt-2">Criar conta</button>

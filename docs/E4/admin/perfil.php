@@ -139,7 +139,12 @@ include __DIR__ . '/../includes/cabecalho.php';
                     <?php else: ?>
                         <p class="texto-cinza small">Ainda não tem um estacionamento atribuído.</p>
                     <?php endif; ?>
-                    <p class="texto-cinza small mb-0">O seu perfil permite gerir vagas, consultar movimentos e atualizar o código da empresa.</p>
+                    <?php if ($parque && $parque['id_empresa'] !== null): ?>
+                        <p class="texto-cinza small mb-0">O seu perfil permite gerir vagas, consultar movimentos e atualizar o código da empresa.</p>
+                    <?php else: ?>
+                        <!-- parque sem empresa não tem código -->
+                        <p class="texto-cinza small mb-0">O seu perfil permite gerir vagas e consultar movimentos.</p>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

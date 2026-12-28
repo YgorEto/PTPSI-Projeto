@@ -2,12 +2,17 @@
 // Página inicial do condutor
 require __DIR__ . '/../includes/sessao.php';
 require __DIR__ . '/../includes/ligacao.php';
+require_once __DIR__ . '/../includes/estadia.php';
 exigir_perfil('condutor');
 
 $titulo = 'rapidSpot · Início';
 $pagina = 'inicio';
 $id_utilizador = $_SESSION['id_utilizador'];
-$nome = $_SESSION['nome'];
+// só o primeiro nome, como na saída
+$nome = explode(' ', trim($_SESSION['nome']))[0];
+
+// se já estiver estacionado mostra a vaga em vez do botão de entrar
+$estadia = estadia_atual($ligacao, $id_utilizador);
 
 // empresa do condutor (pode não ter)
 $comando = mysqli_prepare($ligacao, 'SELECT id_empresa FROM utilizador WHERE id_utilizador = ?');
@@ -106,11 +111,19 @@ include __DIR__ . '/../includes/cabecalho.php';
                 <span class="p-azul">P</span>
             </div>
             <p class="texto-cinza mb-1">Disponibilidade atual</p>
-            <p class="lotacao-numeros"><?= $livres ?> vagas livres · <?= $ocupadas ?> ocupadas</p>
+            <p class="lotacao-numeros">
+                <?= $livres ?> <?= $livres === 1 ? 'vaga livre' : 'vagas livres' ?> · <?= $ocupadas ?> <?= $ocupadas === 1 ? 'ocupada' : 'ocupadas' ?></p>
             <div class="barra-lotacao"><span style="width: <?= $percentagem ?>%"></span></div>
         </div>
 
-        <?php if ($livres === 0): ?>
+        <?php if ($estadia): ?>
+            <a class="btn btn-rapidspot w-100" href="vaga.php">
+                <i class="bi bi-p-square"></i> Ver a minha vaga
+            </a>
+            <p class="texto-cinza text-center mt-3">
+                Estás estacionado na vaga <?= htmlspecialchars($estadia['numero']) ?> (piso <?= (int) $estadia['piso'] ?>) do <?= htmlspecialchars($estadia['parque']) ?>.
+            </p>
+        <?php elseif ($livres === 0): ?>
             <p class="texto-cheio">Cheio</p>
         <?php else: ?>
             <?php if ($pode_entrar): ?>

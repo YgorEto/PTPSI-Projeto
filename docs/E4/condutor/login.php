@@ -54,7 +54,7 @@ include __DIR__ . '/../includes/cabecalho.php';
                 <label class="rotulo" for="email">Email</label>
                 <div class="campo-caixa">
                     <input class="form-control" type="email" id="email" name="email" maxlength="100" value="<?= htmlspecialchars($email) ?>"
-                           placeholder="ana.martins@exemplo.pt" autocomplete="email" required>
+                           placeholder="o.teu.email@exemplo.pt" autocomplete="email" required>
                     <i class="bi bi-envelope icone-campo" aria-hidden="true"></i>
                 </div>
             </div>
