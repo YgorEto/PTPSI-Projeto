@@ -24,8 +24,8 @@ $minha_empresa = mysqli_fetch_assoc(mysqli_stmt_get_result($comando))['id_empres
 $resultado = mysqli_query($ligacao, 'SELECT id_estacionamento, id_empresa, nome FROM estacionamento ORDER BY nome');
 $parques = mysqli_fetch_all($resultado, MYSQLI_ASSOC);
 
-// parque escolhido: o do endereço, senão o da minha empresa, senão um sem empresa
-$id_escolhido = (int) ($_GET['parque'] ?? $_POST['parque'] ?? 0);
+// parque escolhido: o do endereço, senão onde estou estacionado, senão o da minha empresa, senão o 1.º sem empresa
+$id_escolhido = (int) ($_GET['parque'] ?? $_POST['parque'] ?? ($estadia['id_parque'] ?? 0));
 $parque = null;
 foreach ($parques as $p) {
     if ($p['id_estacionamento'] == $id_escolhido) {
@@ -37,6 +37,7 @@ if (!$parque) {
     foreach ($parques as $p) {
         if ($p['id_empresa'] === null) {
             $parque = $p;
+            break;
         }
     }
     foreach ($parques as $p) {

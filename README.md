@@ -72,12 +72,17 @@ Todas as contas têm a palavra-passe **`teste123`**.
 
 | Perfil | Nome | Email | Parque / empresa |
 |---|---|---|---|
-| Administrador | Carla Mendes | carla.mendes@techribatejo.pt | Parque TechRibatejo (código `TECH2026`) |
-| Administrador | Paulo Rocha | paulo.rocha@logtejo.pt | Parque Logística do Tejo (código `LOGTEJO01`) |
-| Administrador | Marta Lopes | marta.lopes@cm-cartaxo.pt | Parque Municipal do Cartaxo (sem empresa, 20 vagas) |
-| Condutor | Ana Silva | ana.silva@techribatejo.pt | TechRibatejo |
-| Condutor | Inês Marques | ines.marques@logtejo.pt | Logística do Tejo |
-| Condutor | Sofia Pereira | sofia.pereira@gmail.com | sem empresa |
+| Administrador | João Lopes | joaolopes@shtech.pt | ShopTech Centro Tecnológico, Lisboa (código `PSTECH`, 20 vagas em 2 pisos) |
+| Administrador | Rute Maria | rutemaria@revive.pt | Hospital do Tejo Revive, Alverca (código `TEJOH1`, 20 vagas em 2 pisos) |
+| Administrador | Luís Augusto | augustoluis@univfx.pt | Universidade Privada VFX, Vila Franca de Xira (código `VFXPARK`, 20 vagas) |
+| Administrador | Nathalia Santos | nathaliasantos@hotmail.com | Estacionamento Público de Vila Franca de Xira (sem empresa, 20 vagas) |
+| Administrador | Januário Meirelles | januariomeirelles@gmail.com | Parque Municipal Céu Azul, Lisboa (sem empresa, 10 vagas em 3 pisos) |
+| Condutor | Ana Ferreira | ana.ferreira@shtech.pt | ShopTech |
+| Condutor | Bruno Costa | bruno.costa@univfx.pt | Universidade Privada VFX |
+| Condutor | Carla Martins | carla.martins@revive.pt | Hospital do Tejo Revive |
+| Condutor | Daniel Sousa | daniel.sousa@hotmail.com | sem empresa |
+| Condutor | Eduarda Lopes | eduarda.lopes@gmail.com | sem empresa |
+| Condutor | Mário Gomes | mario.gomes@gmail.com | sem empresa |
 
 Também se pode criar uma conta nova de condutor em "Criar conta".
 
@@ -85,14 +90,14 @@ Também se pode criar uma conta nova de condutor em "Criar conta".
 
 O melhor é usar dois aparelhos: o telemóvel faz de condutor e o PC faz de cancela.
 
-1. No telemóvel, entrar como **Sofia** e carregar em **Entrar no estacionamento** (Parque Municipal do Cartaxo). Aparecem o QR e a senha de entrada, válidos durante 5 minutos.
+1. No telemóvel, entrar como **Daniel** e carregar em **Entrar no estacionamento** (Estacionamento Público de Vila Franca de Xira). Aparecem o QR e a senha de entrada, válidos durante 5 minutos.
 2. No PC, abrir a **cancela** (`/cancela.php`), escolher o parque e escrever a senha. A cancela abre e dá a primeira vaga livre.
 3. Em até 3 segundos, o telemóvel passa sozinho para a **Minha vaga**. Aí o condutor pode:
    - confirmar a vaga;
    - dizer que estacionou noutra;
    - pedir outra vaga, com o motivo.
 4. Em **Sair do estacionamento** aparece a senha de saída. Depois de lida na cancela, a vaga fica livre e o telemóvel mostra "Até à próxima".
-5. No PC, entrar como **Marta** no login do administrador para ver o painel, gerir as vagas e ver as entradas e saídas.
+5. No PC, entrar como **Nathalia** no login do administrador para ver o painel, gerir as vagas e ver as entradas e saídas.
 
 ## Estrutura da aplicação (`docs/E4`)
 
@@ -109,11 +114,10 @@ O melhor é usar dois aparelhos: o telemóvel faz de condutor e o PC faz de canc
 
 ## Alterações à base de dados da E3
 
-Estão todas em `docs/E4/alteracoes-bd.sql`, sem mexer nos ficheiros da E3:
+Estão todas em `docs/E4/alteracoes-bd.sql`, sem mexer nos ficheiros da E3 (que continuam a ser carregados primeiro, como foram entregues):
 
-- as palavras-passe dos dados de teste passam a ser hashes verdadeiros (`teste123`);
+- os dados de exemplo da E3 são trocados pelos da apresentação: 3 empresas, 5 parques (3 de empresa e 2 sem empresa), 5 administradores e 6 condutores, todos com a palavra-passe `teste123` (hash verdadeiro);
 - `estacionamento.id_empresa` passa a aceitar `NULL` (parque sem empresa);
-- novo parque sem empresa, o Parque Municipal do Cartaxo, com 20 vagas e a administradora Marta Lopes;
 - tabela nova `recuperacao`, para os códigos da recuperação da palavra-passe (guardados cifrados, válidos 1 hora e de uso único).
 
 ## Decisões
