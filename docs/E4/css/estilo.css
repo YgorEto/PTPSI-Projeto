@@ -759,6 +759,45 @@ body {
 }
 .separador-admin { border-color: var(--borda); opacity: 1; margin: 22px 0; }
 
+/* botão do menu do admin, só aparece no telemóvel e tablet */
+.botao-menu {
+    display: none;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    color: var(--branco);
+    font-size: 26px;
+    width: 46px;
+    height: 46px;
+    line-height: 1;
+}
+
+/* admin no telemóvel e tablet */
+@media (max-width: 991.98px) {
+    .barra-admin { height: auto; padding: 14px 18px; flex-wrap: wrap; }
+    .botao-menu { display: grid; place-items: center; }
+    .barra-admin nav { display: none; width: 100%; flex-direction: column; gap: 0; padding-top: 10px; }
+    .barra-admin.menu-aberto nav { display: flex; }
+    .barra-admin nav a { padding: 12px 4px; border: none; border-left: 3px solid transparent; padding-left: 12px; }
+    .barra-admin nav a.ativo { border-left-color: var(--amarelo); }
+
+    .subbarra-admin { padding: 12px 18px; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+    .conteudo-admin { padding: 24px 16px; }
+    .titulo-admin { font-size: 24px; }
+    .cartao-admin { padding: 18px 16px; }
+    .cartao-admin .d-flex { flex-wrap: wrap; gap: 8px; }
+    .tabela-admin thead th,
+    .tabela-admin tbody td { padding: 12px 10px; white-space: nowrap; }
+    .filtros-movimentos { flex-wrap: wrap; }
+    .rodape-admin { padding: 18px; flex-direction: column; gap: 4px; }
+}
+
+/* telemóvel: os números do painel ficam dois a dois, sem o ícone */
+@media (max-width: 575.98px) {
+    .estatistica .icone-estatistica { display: none; }
+    .estatistica .numero { font-size: 24px; }
+}
+
 /* QR verdadeiro da entrada */
 .qr {
     display: flex;

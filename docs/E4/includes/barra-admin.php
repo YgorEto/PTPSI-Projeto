@@ -10,6 +10,8 @@ $menu = [
 ?>
 <header class="barra-admin">
     <?php logo(true, '/admin/painel.php'); ?>
+    <!-- no telemóvel os links ficam escondidos atrás deste botão -->
+    <button type="button" class="botao-menu" aria-label="Menu" aria-expanded="false"><i class="bi bi-list"></i></button>
     <nav>
         <?php foreach ($menu as $chave => [$nome, $link]): ?>
             <a href="<?= $link ?>" class="<?= ($pagina ?? '') === $chave ? 'ativo' : '' ?>"><?= $nome ?></a>

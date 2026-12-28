@@ -34,7 +34,7 @@ include __DIR__ . '/../includes/cabecalho.php';
             </div>
         <?php else: ?>
 
-        <div class="d-flex justify-content-between align-items-start mb-4">
+        <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
             <div>
                 <h1 class="titulo-admin">Painel do estacionamento</h1>
                 <p class="texto-cinza mb-0">Uma visão geral das vagas do <?= htmlspecialchars($parque_nome) ?>.</p>
@@ -50,7 +50,7 @@ include __DIR__ . '/../includes/cabecalho.php';
         <?php endif; ?>
 
         <div class="row g-4 mb-4">
-            <div class="col-md-3">
+            <div class="col-6 col-lg-3">
                 <div class="cartao-admin estatistica">
                     <div>
                         <p class="texto-cinza mb-1">Total de vagas</p>
@@ -60,7 +60,7 @@ include __DIR__ . '/../includes/cabecalho.php';
                     <span class="icone-estatistica"><i class="bi bi-grid-3x3-gap"></i></span>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-lg-3">
                 <div class="cartao-admin estatistica">
                     <div>
                         <p class="texto-cinza mb-1">Vagas livres</p>
@@ -70,7 +70,7 @@ include __DIR__ . '/../includes/cabecalho.php';
                     <span class="icone-estatistica"><i class="bi bi-p-square"></i></span>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-lg-3">
                 <div class="cartao-admin estatistica">
                     <div>
                         <p class="texto-cinza mb-1">Vagas ocupadas</p>
@@ -80,7 +80,7 @@ include __DIR__ . '/../includes/cabecalho.php';
                     <span class="icone-estatistica"><i class="bi bi-car-front"></i></span>
                 </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-lg-3">
                 <div class="cartao-admin estatistica">
                     <div>
                         <p class="texto-cinza mb-1">Ocupação total</p>

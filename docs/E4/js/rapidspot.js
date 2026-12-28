@@ -64,6 +64,23 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 3000);
     }
 
+    // menu do admin no telemóvel: o botão mostra e esconde os links
+    var botaoMenu = document.querySelector('.botao-menu');
+    if (botaoMenu) {
+        botaoMenu.addEventListener('click', function () {
+            var aberto = botaoMenu.closest('.barra-admin').classList.toggle('menu-aberto');
+            botaoMenu.setAttribute('aria-expanded', aberto);
+        });
+    }
+
+    // gerir vagas no telemóvel: o cartão da vaga fica em baixo, a página desce até ele
+    var detalhe = document.getElementById('detalhe-vaga');
+    if (detalhe && location.search.indexOf('vaga=') !== -1 && window.innerWidth < 992) {
+        window.addEventListener('load', function () {
+            detalhe.scrollIntoView({ behavior: 'instant' });
+        });
+    }
+
     // abre os avisos que têm a classe aviso-abrir
     document.querySelectorAll('.aviso-abrir').forEach(function (aviso) {
         new bootstrap.Modal(aviso).show();

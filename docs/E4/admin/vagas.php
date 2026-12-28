@@ -150,7 +150,7 @@ include __DIR__ . '/../includes/cabecalho.php';
             </div>
 
             <div class="col-lg-4">
-                <div class="cartao-admin mb-4">
+                <div class="cartao-admin mb-4" id="detalhe-vaga">
                     <?php if ($selecionada): ?>
                         <div class="d-flex justify-content-between align-items-center mb-3">
                             <h2 class="mb-0">Vaga <?= htmlspecialchars($selecionada['numero']) ?> · Piso <?= htmlspecialchars($selecionada['piso']) ?></h2>
