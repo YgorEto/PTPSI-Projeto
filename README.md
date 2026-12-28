@@ -36,12 +36,11 @@ Há dois tipos de parque:
    git clone https://github.com/YgorEto/PTPSI-Projeto.git
    cd PTPSI-Projeto
    ```
-2. Copiar `docs/E4/config.example.php` para `docs/E4/config.php`. Não é preciso mudar nada: a ligação à base de dados vem do Docker.
-3. Ligar os contentores:
+2. Ligar os contentores (não é preciso `config.php`: a configuração vem das variáveis do Docker):
    ```
    docker compose up -d --build
    ```
-4. Abrir no navegador:
+3. Abrir no navegador:
    - Condutor: http://localhost:8080 (abre o login do condutor)
    - Administrador: http://localhost:8080/admin/login.php
    - Cancela (simulada): http://localhost:8080/cancela.php
@@ -106,7 +105,7 @@ O melhor é usar dois aparelhos: o telemóvel faz de condutor e o PC faz de canc
 | `css/estilo.css` | Estilo de todas as páginas (o condutor foi desenhado para telemóvel e o administrador para PC, mas os dois funcionam nos dois) |
 | `js/rapidspot.js` | Olho da palavra-passe, QR, contador da validade, menu do administrador, e a verificação que muda de página quando a cancela lê a senha |
 | `alteracoes-bd.sql` | Alterações à base de dados da E3 |
-| `config.example.php` | Modelo do `config.php` (o `config.php` não vai para o GitHub) |
+| `config.example.php` | Configuração lida das variáveis de ambiente (usada quando não há `config.php`, que não vai para o GitHub) |
 
 ## Alterações à base de dados da E3
 
@@ -123,16 +122,21 @@ Estão todas em `docs/E4/alteracoes-bd.sql`, sem mexer nos ficheiros da E3:
 - As vagas são dadas pela ordem piso e número.
 - A senha de entrada vale 5 minutos. A senha de saída não expira.
 - Pedir outra vaga tem um motivo (ocupada ou obstruída, o veículo não cabe, outro) e uma descrição, como pede a tabela `pedido_outra_vaga`. Uma vaga marcada como obstruída fica ocupada até o administrador a libertar (só uma por estacionamento). Com mais de 2 vagas obstruídas, o painel do administrador mostra um aviso.
-- A recuperação da palavra-passe envia um link por email (Brevo). Sem a chave do Brevo no `config.php`, aparece um botão "Abrir o link (demonstração)" no lugar do email.
+- A recuperação da palavra-passe envia um link por email (Brevo). Sem a chave do Brevo (variável `BREVO_CHAVE`), aparece um botão "Abrir o link (demonstração)" no lugar do email.
 
 ## Limitações conhecidas
 
-- Os erros do PHP aparecem no ecrã (configuração de desenvolvimento). Têm de ser desligados quando o site for publicado.
 - Não há limite de tentativas no login.
 - A cancela é simulada e não pede login.
 - "Estacionei na vaga" não é gravado, porque a tabela da E3 não tem coluna para isso.
 - O âmbito fala de um administrador da aplicação, mas a base de dados só tem condutores e administradores de parque: os parques novos criam-se diretamente na base de dados.
 
-## Próximo passo
+## Publicar online (Railway)
 
-Publicar o site online no Railway, com uma base de dados MySQL a sério.
+O projeto já está preparado para o Railway:
+
+- `railway.toml` diz ao Railway para usar o `docker/Dockerfile`;
+- a imagem leva a app (`docs/E4`), não mostra os erros do PHP no ecrã e usa a porta da variável `PORT`;
+- a configuração vem das variáveis de ambiente do site: `BD_SERVIDOR`, `BD_PORTA`, `BD_UTILIZADOR`, `BD_PASSE`, `BD_NOME` (`rapidspot`), `SITE_ENDERECO` (o endereço público) e, para o email, `BREVO_CHAVE` e `EMAIL_REMETENTE`.
+
+A base de dados MySQL do Railway é carregada com os mesmos três ficheiros, pela mesma ordem: `schemaRapidspot1.sql`, `dadosRapidSpot1.sql` e `alteracoes-bd.sql`.

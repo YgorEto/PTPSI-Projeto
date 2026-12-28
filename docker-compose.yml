@@ -1,10 +1,13 @@
 services:
   web:
-    build: ./docker
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
     ports:
       - "8080:80"
     volumes:
       - ./docs/E4:/var/www/html
+      - ./docker/dev.ini:/usr/local/etc/php/conf.d/dev.ini:ro
     environment:
       BD_SERVIDOR: db
       BD_UTILIZADOR: root

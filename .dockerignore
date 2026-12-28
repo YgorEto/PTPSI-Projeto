@@ -1,0 +1,5 @@
+# para a imagem só vai a app (docs/E4), sem o config.php de cada PC nem o SQL
+*
+!docs/E4
+docs/E4/config.php
+docs/E4/alteracoes-bd.sql

@@ -1,0 +1,4 @@
+# Railway: o site é feito com o Dockerfile da pasta docker
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "docker/Dockerfile"

@@ -16,7 +16,9 @@ Lê isto no início de cada conversa. Quando uma etapa ou ecrã for validado, at
 - **9c feita (etapa 9 acabada):** `admin/movimentos.php` com as entradas e saídas reais (`senha.usada_em`), colunas Data, Hora, Tipo, Vaga (com piso) e Condutor, filtros de dia e tipo, 10 por página com Anterior/Seguinte; `admin/codigo.php` lê e grava `empresa.codigo` (único, 6–16 letras maiúsculas ou algarismos) e a data; parque sem empresa mostra "Estacionamento aberto a todos", sem formulário; `admin/perfil.php` grava nome, email (único) e palavra-passe só se preenchida, e o nome novo passa logo para a barra.
 - **2026-12-28:** etapa 10 começada. Testes: percurso completo do condutor e do admin sem erros e capturas de todos os ecrãs (condutor a 390px sem deslocamento horizontal). Corrigido: início só com o primeiro nome, plural "1 ocupada", "Ver a minha vaga" no início quando já está estacionado, exemplos dos campos sem os nomes do Figma, perfil do admin sem empresa não fala do código.
 - **2026-12-28 (tarde):** teste no telemóvel: o ecrã do QR passa sozinho para a vaga / "Até à próxima" quando a cancela lê a senha (`condutor/estado.php`, o JS pergunta de 3 em 3 s); login e páginas do admin adaptados ao telemóvel (menu ☰, tabelas deslizam). Revisão: `index.php` manda para o login, cookie da sessão `HttpOnly` + `SameSite=Lax`, tirado o QR de demonstração; **tirados os botões "Ler na cancela (demonstração)"**: a cancela só abre pela `/cancela.php` (noutro aparelho ou separador). README da raiz reescrito e README da E3 corrigido.
-- **Próximo:** etapa 11 (Railway). Lá: desligar `display_errors`.
+- **Etapa 10 acabada e no GitHub** (último push: `d58bc85`). Para testar no telemóvel cada um corre o Docker no seu PC e abre `http://IP-do-PC:8080` (mesma rede, rede do Windows como Privada; se não abrir, regra na firewall para a porta 8080 só na rede Privada, a tirar depois).
+- **Etapa 11, parte 1 feita (2026-12-28):** projeto preparado para o Railway: `railway.toml` (usa o `docker/Dockerfile`); o Dockerfile copia `docs/E4` para a imagem, usa o `php.ini` de produção (erros fora do ecrã) e a porta `PORT`; `.dockerignore` (só `docs/E4`, sem `config.php` nem o SQL); `includes/ligacao.php` usa o `config.example.php` quando não há `config.php`, com a variável nova `BD_PORTA`. Testado a correr a imagem como no Railway (porta 8090, sem `config.php`). **Quem já tinha o Docker tem de fazer `docker compose up -d --build`.**
+- **Próximo:** etapa 11, parte 2 (no Railway, com a conta do Ygor): criar o projeto a partir do GitHub, MySQL, variáveis `BD_*` e `SITE_ENDERECO`, gerar o domínio e carregar os 3 ficheiros SQL. O teste gratuito do Railway dura **30 dias com 5 dólares de crédito** (acaba no que chegar primeiro); depois o plano grátis dá pouco crédito por mês e para estar sempre ligado é o Hobby (5 dólares/mês). **Decidir a data:** publicar perto da entrega/apresentação para os 30 dias a cobrirem (ou procurar uma alternativa gratuita que não expire).
 
 ## O projeto
 - Cadeira PTPSI (IPSantarém). Equipa: Ygor Eto e Lucas Santos.
@@ -30,10 +32,10 @@ Lê isto no início de cada conversa. Quando uma etapa ou ecrã for validado, at
 Com **Docker** (já não se usa o XAMPP):
 1. **Instalar o Docker Desktop** e abri-lo (tem de estar a correr).
 2. **Ter o projeto:** `git clone https://github.com/YgorEto/PTPSI-Projeto.git` (ou `git pull` se já existir a pasta).
-3. **Copiar** `docs/E4/config.example.php` para `docs/E4/config.php` (não vai para o GitHub; lê a ligação das variáveis do Docker).
+3. Já **não é preciso** `config.php`: sem ele a app usa o `config.example.php`, que lê tudo das variáveis do Docker (quem já o tem pode deixá-lo).
 4. Na raiz do projeto: `docker compose up -d --build` (parar: `docker compose down`).
 5. **Abrir:** http://localhost:8080/condutor/login.php (condutor), http://localhost:8080/admin/login.php (administrador) e http://localhost:8081 (phpMyAdmin).
-- Contentores (`docker-compose.yml`): `web` (PHP 8.3 + Apache, `docker/Dockerfile`, a pasta `docs/E4` está ligada, as mudanças aparecem logo), `db` (MySQL 8.0) e `phpmyadmin`.
+- Contentores (`docker-compose.yml`): `web` (PHP 8.3 + Apache, `docker/Dockerfile`, a pasta `docs/E4` está ligada, as mudanças aparecem logo; `docker/dev.ini` mostra os erros do PHP só no PC), `db` (MySQL 8.0) e `phpmyadmin`.
 - A BD é criada sozinha **só na primeira vez**: `docs/E3/schemaRapidspot1.sql`, `docs/E3/dadosRapidSpot1.sql`, `docs/E4/alteracoes-bd.sql` (todas as contas de exemplo com a palavra-passe `teste123`, parque sem empresa, tabela `recuperacao`). Depois de mudar ou acrescentar um script, recriar a BD: `docker compose down -v` e `docker compose up -d` (apaga os dados criados à mão).
 - Problemas comuns: `docker compose` dá erro de ligação → o Docker Desktop não está aberto; o navegador mostra CSS antigo → Ctrl+F5.
 - Ficheiros que **não** vão para o GitHub e não são precisos para correr: `CLAUDE.local.md`, `.superpowers/`, `docs/superpowers/`, `config.php`.
@@ -77,7 +79,7 @@ Estados: ✅ feita · 🔄 em curso · ⏳ por fazer
 | 8 | Ligar Minha vaga + saída: confirmar, estacionei noutra, pedir outra vaga (com motivo e descrição no aviso, ver "Decisões"), libertar vaga | ✅ ("Estacionei na vaga" continua `?estado=confirmada`, sem gravar, porque a E3 não tem coluna; a senha de saída não expira e acompanha a troca de vaga; códigos de entrada e saída não se repetem no parque enquanto estão por usar) |
 | 9 | Ligar administrador: login, recuperar palavra-passe, painel (com o aviso de mais de 2 vagas obstruídas, ver "Decisões"), gerir vagas, entradas e saídas, código, perfil | ✅ (em 3 partes: 9a login + painel, 9b Gerir vagas + pedidos, 9c movimentos, código, perfil; todas as páginas do admin começam com `require includes/admin.php`) |
 | 10 | Testes finais telemóvel/PC, revisão, README | ✅ |
-| 11 | Publicar online no **Railway** (site pelo `docker/Dockerfile` + MySQL do Railway; o Dockerfile tem de copiar `docs/E4` e usar a porta `PORT`; importar a E3 e `docs/E4/alteracoes-bd.sql`; confirmar os limites do plano gratuito e que o Brevo envia de lá) | ⏳ |
+| 11 | Publicar online no **Railway** (site pelo `docker/Dockerfile` + MySQL do Railway; o Dockerfile tem de copiar `docs/E4` e usar a porta `PORT`; importar a E3 e `docs/E4/alteracoes-bd.sql`; confirmar os limites do plano gratuito e que o Brevo envia de lá) | 🔄 (parte 1 feita: projeto preparado) |
 
 ## Peças comuns (usar sempre, não repetir HTML/CSS)
 - Página: `$titulo` → `include includes/cabecalho.php` … `include includes/rodape.php`.

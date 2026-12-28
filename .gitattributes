@@ -1,0 +1,2 @@
+# o Dockerfile fica sempre com fins de linha LF (com CRLF as linhas com \ partem-se)
+docker/Dockerfile text eol=lf
